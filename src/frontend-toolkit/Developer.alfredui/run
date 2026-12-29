@@ -1,0 +1,33 @@
+#!/usr/bin/python3 -I
+import json
+import os
+import sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+from devlib import transform
+
+
+def render(op, text):
+    output = ''
+    error = False
+    if not text and op != 'time':
+        message = '在左侧输入内容，按 ⌘↩ 转换'
+    else:
+        try:
+            output = transform(op, text)
+            if '\x00' in output:
+                raise ValueError('结果含空字符，无法作为普通文本复制')
+            message = '本机转换完成  ·  ' + str(len(output)) + ' 个字符'
+        except ValueError as exc:
+            output = ''
+            error = True
+            message = str(exc)
+    return {'variables': {'output': output}, 'update': {'ids': {
+        'result': {'text': '{var:output}'}, 'copy': {'enabled': bool(output)},
+        'status': {'text': message, 'colour': 'systemRedColor' if error else 'secondaryLabelColor'}
+    }}}
+
+
+if __name__ == '__main__':
+    print(json.dumps(render(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else ''), ensure_ascii=False))

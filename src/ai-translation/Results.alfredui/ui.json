@@ -1,0 +1,786 @@
+{
+  "variables": {
+    "entries": []
+  },
+  "bundleid": "com.user.aitranslate.panel",
+  "variablesconfig": {
+    "modelKey": {
+      "src": "variable",
+      "scriptenv": true
+    },
+    "modelName": {
+      "src": "variable",
+      "scriptenv": true
+    },
+    "modelEndpoint": {
+      "src": "variable",
+      "scriptenv": true
+    },
+    "systemPrompt": {
+      "src": "variable",
+      "scriptenv": true
+    },
+    "query": {
+      "src": "args[0]",
+      "default": ""
+    },
+    "register": {
+      "src": "variable",
+      "default": "t"
+    },
+    "launchMode": {
+      "src": "variable",
+      "default": "selection"
+    }
+  },
+  "window": {
+    "movablebybackground": true,
+    "size": {
+      "width": 860,
+      "height": 408
+    },
+    "padding": 16,
+    "root": {
+      "type": "view",
+      "layout": "border",
+      "spacing": 12,
+      "components": [
+        {
+          "type": "view",
+          "layout": "border",
+          "spacing": 10,
+          "components": [
+            {
+              "type": "label",
+              "text": "AI 翻译",
+              "font": {
+                "size": 19
+              },
+              "constraints": {
+                "region": "centre"
+              }
+            },
+            {
+              "type": "view",
+              "layout": "inline",
+              "direction": "horizontal",
+              "spacing": 10,
+              "components": [
+                {
+                  "type": "picker",
+                  "id": "domain",
+                  "selected": "{var:register}",
+                  "events": [
+                    {
+                      "triggers": "changed",
+                      "action": {
+                        "type": "json",
+                        "src": {
+                          "update": {
+                            "ids": {
+                              "results": {
+                                "data": {
+                                  "type": "basic",
+                                  "src": []
+                                }
+                              },
+                              "copy": {
+                                "enabled": false
+                              },
+                              "preview": {
+                                "text": ""
+                              },
+                              "status": {
+                                "text": "编辑后按 ⌘↩ 提交",
+                                "colour": "secondaryLabelColor"
+                              }
+                            }
+                          },
+                          "variables": {
+                            "entries": []
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "items": [
+                    {
+                      "value": "t",
+                      "text": "技术"
+                    },
+                    {
+                      "value": "tt",
+                      "text": "日常"
+                    },
+                    {
+                      "value": "td",
+                      "text": "文档"
+                    }
+                  ]
+                },
+                {
+                  "type": "picker",
+                  "id": "kindPicker",
+                  "selected": "auto",
+                  "events": [
+                    {
+                      "triggers": "changed",
+                      "action": {
+                        "type": "json",
+                        "src": {
+                          "update": {
+                            "ids": {
+                              "results": {
+                                "data": {
+                                  "type": "basic",
+                                  "src": []
+                                }
+                              },
+                              "copy": {
+                                "enabled": false
+                              },
+                              "preview": {
+                                "text": ""
+                              },
+                              "status": {
+                                "text": "编辑后按 ⌘↩ 提交",
+                                "colour": "secondaryLabelColor"
+                              }
+                            }
+                          },
+                          "variables": {
+                            "entries": []
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "items": [
+                    {
+                      "value": "auto",
+                      "text": "自动识别类型"
+                    },
+                    {
+                      "value": "word",
+                      "text": "词语"
+                    },
+                    {
+                      "value": "tech",
+                      "text": "技术术语"
+                    },
+                    {
+                      "value": "ui",
+                      "text": "界面文案"
+                    },
+                    {
+                      "value": "sentence",
+                      "text": "句子"
+                    }
+                  ]
+                },
+                {
+                  "type": "picker",
+                  "id": "direction",
+                  "selected": "auto",
+                  "events": [
+                    {
+                      "triggers": "changed",
+                      "action": {
+                        "type": "json",
+                        "src": {
+                          "update": {
+                            "ids": {
+                              "results": {
+                                "data": {
+                                  "type": "basic",
+                                  "src": []
+                                }
+                              },
+                              "copy": {
+                                "enabled": false
+                              },
+                              "preview": {
+                                "text": ""
+                              },
+                              "status": {
+                                "text": "编辑后按 ⌘↩ 提交",
+                                "colour": "secondaryLabelColor"
+                              }
+                            }
+                          },
+                          "variables": {
+                            "entries": []
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "items": [
+                    {
+                      "value": "auto",
+                      "text": "中英自动互译"
+                    },
+                    {
+                      "value": "en",
+                      "text": "译为英文"
+                    },
+                    {
+                      "value": "zh",
+                      "text": "译为中文"
+                    }
+                  ]
+                },
+                {
+                  "type": "button",
+                  "id": "go",
+                  "text": "翻译  ⌘↩",
+                  "shortcut": "⌘↩",
+                  "events": [
+                    {
+                      "triggers": "actioned",
+                      "action": [
+                        {
+                          "type": "json",
+                          "src": {
+                            "update": {
+                              "ids": {
+                                "results": {
+                                  "data": {
+                                    "type": "basic",
+                                    "src": []
+                                  }
+                                },
+                                "copy": {
+                                  "enabled": false
+                                },
+                                "preview": {
+                                  "text": ""
+                                },
+                                "source": {
+                                  "editable": false,
+                                  "enabled": false
+                                },
+                                "go": {
+                                  "enabled": false
+                                },
+                                "domain": {
+                                  "enabled": false
+                                },
+                                "direction": {
+                                  "enabled": false
+                                },
+                                "kindPicker": {
+                                  "enabled": false
+                                },
+                                "status": {
+                                  "text": "正在翻译…",
+                                  "colour": {
+                                    "light": "#146763",
+                                    "dark": "#82DBCD"
+                                  }
+                                }
+                              }
+                            },
+                            "variables": {
+                              "entries": []
+                            }
+                          }
+                        },
+                        {
+                          "type": "script",
+                          "src": "run",
+                          "async": true,
+                          "args": [
+                            "{value:source.text}",
+                            "{value:domain.selected.value}",
+                            "{value:direction.selected.value}",
+                            "{value:kindPicker.selected.value}"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "constraints": {
+                "region": "right"
+              }
+            }
+          ],
+          "constraints": {
+            "region": "top"
+          }
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "spacing": 10,
+          "components": [
+            {
+              "type": "view",
+              "layout": "flex",
+              "rows": 1,
+              "cols": 2,
+              "spacing": 10,
+              "components": [
+                {
+                  "type": "view",
+                  "layout": "border",
+                  "spacing": 8,
+                  "components": [
+                    {
+                      "type": "label",
+                      "text": "原文",
+                      "font": {
+                        "size": 13
+                      },
+                      "colour": {
+                        "light": "#146763",
+                        "dark": "#82DBCD"
+                      },
+                      "constraints": {
+                        "region": "top"
+                      }
+                    },
+                    {
+                      "id": "source",
+                      "text": "{var:query}",
+                      "focus": true,
+                      "editable": true,
+                      "selectable": true,
+                      "font": {
+                        "size": 17
+                      },
+                      "events": [
+                        {
+                          "triggers": "changed",
+                          "action": {
+                            "type": "json",
+                            "src": {
+                              "update": {
+                                "ids": {
+                                  "results": {
+                                    "data": {
+                                      "type": "basic",
+                                      "src": []
+                                    }
+                                  },
+                                  "copy": {
+                                    "enabled": false
+                                  },
+                                  "preview": {
+                                    "text": ""
+                                  },
+                                  "status": {
+                                    "text": "编辑后按 ⌘↩ 提交",
+                                    "colour": "secondaryLabelColor"
+                                  }
+                                }
+                              },
+                              "variables": {
+                                "entries": []
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "type": "textarea",
+                      "disableallsubstitutions": true,
+                      "background": null,
+                      "textinsets": {
+                        "horizontal": 0,
+                        "vertical": 2
+                      },
+                      "constraints": {
+                        "region": "centre"
+                      }
+                    }
+                  ],
+                  "background": {
+                    "light": "#64748B13",
+                    "dark": "#FFFFFF0D"
+                  },
+                  "cornerradius": 12,
+                  "padding": 12,
+                  "constraints": {
+                    "grid": {
+                      "row": 0,
+                      "col": 0,
+                      "colweight": 0.5,
+                      "rowweight": 1
+                    }
+                  }
+                },
+                {
+                  "type": "view",
+                  "layout": "border",
+                  "spacing": 8,
+                  "components": [
+                    {
+                      "type": "label",
+                      "text": "译文",
+                      "font": {
+                        "size": 13
+                      },
+                      "colour": {
+                        "light": "#146763",
+                        "dark": "#82DBCD"
+                      },
+                      "constraints": {
+                        "region": "top"
+                      }
+                    },
+                    {
+                      "id": "preview",
+                      "type": "textarea",
+                      "text": "",
+                      "editable": false,
+                      "selectable": true,
+                      "behaviour": {
+                        "scroll": "start"
+                      },
+                      "font": {
+                        "size": 17
+                      },
+                      "background": null,
+                      "textinsets": {
+                        "horizontal": 0,
+                        "vertical": 2
+                      },
+                      "constraints": {
+                        "region": "centre"
+                      }
+                    }
+                  ],
+                  "background": {
+                    "light": "#64748B13",
+                    "dark": "#FFFFFF0D"
+                  },
+                  "cornerradius": 12,
+                  "padding": 12,
+                  "constraints": {
+                    "grid": {
+                      "row": 0,
+                      "col": 1,
+                      "colweight": 0.5,
+                      "rowweight": 1
+                    }
+                  }
+                }
+              ],
+              "constraints": {
+                "region": "centre"
+              }
+            },
+            {
+              "type": "dataview",
+              "id": "results",
+              "spacing": 2,
+              "padding": 2,
+              "placeholder": "译文候选",
+              "behaviour": {
+                "selection": {
+                  "wrap": "vertical"
+                }
+              },
+              "cell": {
+                "height": 43,
+                "init": {
+                  "resultRow.background": null,
+                  "main.colour": "labelColor",
+                  "kind.colour": {
+                    "light": "#146763",
+                    "dark": "#82DBCD"
+                  },
+                  "note.colour": "secondaryLabelColor",
+                  "number.colour": "secondaryLabelColor"
+                },
+                "selected": {
+                  "resultRow.background": "alfredSelectedResultBackgroundColor",
+                  "main.colour": "alfredSelectedResultTextColor",
+                  "kind.colour": "alfredSelectedResultTextColor",
+                  "note.colour": "alfredSelectedResultTextColor",
+                  "number.colour": "alfredSelectedResultTextColor"
+                },
+                "root": {
+                  "type": "view",
+                  "layout": "border",
+                  "spacing": 10,
+                  "components": [
+                    {
+                      "type": "view",
+                      "layout": "border",
+                      "spacing": 10,
+                      "components": [
+                        {
+                          "type": "label",
+                          "text": "",
+                          "font": {
+                            "size": 13,
+                            "monospaced": "digits"
+                          },
+                          "id": "number",
+                          "colour": "secondaryLabelColor",
+                          "constraints": {
+                            "region": "left",
+                            "size": {
+                              "width": 30
+                            }
+                          }
+                        },
+                        {
+                          "type": "label",
+                          "text": "",
+                          "font": {
+                            "size": 14
+                          },
+                          "id": "kind",
+                          "constraints": {
+                            "region": "centre"
+                          }
+                        }
+                      ],
+                      "constraints": {
+                        "region": "left",
+                        "size": {
+                          "width": 104
+                        }
+                      }
+                    },
+                    {
+                      "type": "label",
+                      "text": "",
+                      "font": {
+                        "size": 16
+                      },
+                      "id": "main",
+                      "constraints": {
+                        "region": "centre"
+                      }
+                    },
+                    {
+                      "type": "label",
+                      "text": "",
+                      "font": {
+                        "size": 13
+                      },
+                      "id": "note",
+                      "textalign": "right",
+                      "constraints": {
+                        "region": "right",
+                        "size": {
+                          "width": 140
+                        }
+                      }
+                    }
+                  ],
+                  "id": "resultRow",
+                  "padding": 8,
+                  "cornerradius": 9
+                }
+              },
+              "data": {
+                "type": "basic",
+                "src": []
+              },
+              "events": [
+                {
+                  "triggers": "changed",
+                  "action": {
+                    "type": "json",
+                    "src": {
+                      "update": {
+                        "ids": {
+                          "preview": {
+                            "text": "{var:currentText}"
+                          }
+                        }
+                      }
+                    },
+                    "variables": {
+                      "currentText": "{value:results.selected.payload}"
+                    }
+                  }
+                }
+              ],
+              "constraints": {
+                "region": "bottom",
+                "size": {
+                  "height": 93
+                }
+              }
+            }
+          ],
+          "constraints": {
+            "region": "centre"
+          }
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "spacing": 10,
+          "components": [
+            {
+              "type": "label",
+              "text": "输入内容后按 ⌘↩ 提交",
+              "font": {
+                "size": 13
+              },
+              "id": "status",
+              "colour": "secondaryLabelColor",
+              "constraints": {
+                "region": "centre"
+              }
+            },
+            {
+              "type": "button",
+              "id": "copy",
+              "text": "复制所选  ↩",
+              "shortcut": "↩",
+              "enabled": false,
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": {
+                    "type": "json",
+                    "variables": {
+                      "chosen": "{value:results.selected.payload}"
+                    },
+                    "src": {
+                      "finish": {
+                        "args": "{var:chosen}"
+                      }
+                    }
+                  }
+                }
+              ],
+              "constraints": {
+                "region": "right"
+              }
+            }
+          ],
+          "constraints": {
+            "region": "bottom"
+          }
+        }
+      ],
+      "events": [
+        {
+          "triggers": "launched",
+          "action": [
+            {
+              "type": "json",
+              "src": {
+                "update": {
+                  "ids": {
+                    "results": {
+                      "data": {
+                        "type": "basic",
+                        "src": []
+                      }
+                    },
+                    "copy": {
+                      "enabled": false
+                    },
+                    "preview": {
+                      "text": ""
+                    },
+                    "source": {
+                      "editable": false,
+                      "enabled": false
+                    },
+                    "go": {
+                      "enabled": false
+                    },
+                    "domain": {
+                      "enabled": false
+                    },
+                    "direction": {
+                      "enabled": false
+                    },
+                    "kindPicker": {
+                      "enabled": false
+                    },
+                    "status": {
+                      "text": "正在准备…",
+                      "colour": "secondaryLabelColor"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "script",
+              "src": "run",
+              "async": true,
+              "args": [
+                "{value:source.text}",
+                "{value:domain.selected.value}",
+                "{value:direction.selected.value}",
+                "{value:kindPicker.selected.value}",
+                "{var:launchMode}"
+              ]
+            }
+          ]
+        }
+      ],
+      "shortcuts": [
+        {
+          "shortcut": "⌘E",
+          "action": {
+            "type": "json",
+            "src": {
+              "update": {
+                "ids": {
+                  "source": {
+                    "focus": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "shortcut": "↑",
+          "action": {
+            "type": "function",
+            "src": "results",
+            "args": "selectprevious"
+          }
+        },
+        {
+          "shortcut": "↓",
+          "action": {
+            "type": "function",
+            "src": "results",
+            "args": "selectnext"
+          }
+        },
+        {
+          "shortcut": "⌘1",
+          "action": {
+            "type": "script",
+            "src": "run",
+            "args": [
+              "--pick",
+              "0",
+              "{var:entries}"
+            ]
+          }
+        },
+        {
+          "shortcut": "⌘2",
+          "action": {
+            "type": "script",
+            "src": "run",
+            "args": [
+              "--pick",
+              "1",
+              "{var:entries}"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

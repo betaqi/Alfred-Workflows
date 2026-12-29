@@ -1,0 +1,339 @@
+{
+  "bundleid": "org.alfredworkflows.frontend.toolkit.panel",
+  "variables": {
+    "output": ""
+  },
+  "variablesconfig": {
+    "query": {
+      "src": "args[0]",
+      "default": ""
+    }
+  },
+  "window": {
+    "movablebybackground": true,
+    "padding": 16,
+    "size": {
+      "width": 848,
+      "height": 398
+    },
+    "root": {
+      "type": "view",
+      "layout": "border",
+      "spacing": 12,
+      "components": [
+        {
+          "type": "view",
+          "layout": "border",
+          "spacing": 10,
+          "components": [
+            {
+              "type": "label",
+              "text": "前端开发工具箱",
+              "font": {
+                "size": 19
+              },
+              "constraints": {
+                "region": "centre"
+              }
+            },
+            {
+              "type": "view",
+              "layout": "inline",
+              "direction": "horizontal",
+              "spacing": 10,
+              "components": [
+                {
+                  "type": "picker",
+                  "id": "op",
+                  "selected": "json",
+                  "events": [
+                    {
+                      "triggers": "changed",
+                      "action": {
+                        "type": "script",
+                        "src": "run",
+                        "args": [
+                          "{value:op.selected.value}",
+                          "{value:source.text}"
+                        ]
+                      }
+                    }
+                  ],
+                  "items": [
+                    {
+                      "value": "json",
+                      "text": "JSON 格式化"
+                    },
+                    {
+                      "value": "url_encode",
+                      "text": "URL 编码"
+                    },
+                    {
+                      "value": "url_decode",
+                      "text": "URL 解码"
+                    },
+                    {
+                      "value": "b64_encode",
+                      "text": "Base64 编码"
+                    },
+                    {
+                      "value": "b64_decode",
+                      "text": "Base64 解码"
+                    },
+                    {
+                      "value": "time",
+                      "text": "时间戳 ⇄ 本地时间"
+                    },
+                    {
+                      "value": "color",
+                      "text": "HEX ⇄ RGB / RGBA"
+                    }
+                  ]
+                },
+                {
+                  "type": "button",
+                  "id": "go",
+                  "text": "转换  ⌘↩",
+                  "shortcut": "⌘↩",
+                  "events": [
+                    {
+                      "triggers": "actioned",
+                      "action": {
+                        "type": "script",
+                        "src": "run",
+                        "args": [
+                          "{value:op.selected.value}",
+                          "{value:source.text}"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "constraints": {
+                "region": "right"
+              }
+            }
+          ],
+          "constraints": {
+            "region": "top"
+          }
+        },
+        {
+          "type": "view",
+          "layout": "flex",
+          "rows": 1,
+          "cols": 2,
+          "spacing": 10,
+          "components": [
+            {
+              "type": "view",
+              "layout": "border",
+              "spacing": 8,
+              "components": [
+                {
+                  "type": "label",
+                  "text": "输入",
+                  "font": {
+                    "size": 13
+                  },
+                  "colour": {
+                    "light": "#146763",
+                    "dark": "#82DBCD"
+                  },
+                  "constraints": {
+                    "region": "top"
+                  }
+                },
+                {
+                  "type": "textarea",
+                  "id": "source",
+                  "editable": true,
+                  "selectable": true,
+                  "disableallsubstitutions": true,
+                  "font": {
+                    "size": 15,
+                    "monospaced": true
+                  },
+                  "textinsets": {
+                    "horizontal": 0,
+                    "vertical": 2
+                  },
+                  "background": null,
+                  "text": "{var:query}",
+                  "behaviour": {
+                    "scroll": "start"
+                  },
+                  "focus": true,
+                  "events": [
+                    {
+                      "triggers": "changed",
+                      "action": {
+                        "type": "json",
+                        "src": {
+                          "update": {
+                            "ids": {
+                              "result": {
+                                "text": ""
+                              },
+                              "copy": {
+                                "enabled": false
+                              },
+                              "status": {
+                                "text": "按 ⌘↩ 转换",
+                                "colour": "secondaryLabelColor"
+                              }
+                            }
+                          },
+                          "variables": {
+                            "output": ""
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "constraints": {
+                    "region": "centre"
+                  }
+                }
+              ],
+              "padding": 12,
+              "background": {
+                "light": "#64748B13",
+                "dark": "#FFFFFF0D"
+              },
+              "cornerradius": 12,
+              "constraints": {
+                "grid": {
+                  "row": 0,
+                  "col": 0,
+                  "colweight": 0.5,
+                  "rowweight": 1
+                }
+              }
+            },
+            {
+              "type": "view",
+              "layout": "border",
+              "spacing": 8,
+              "components": [
+                {
+                  "type": "label",
+                  "text": "结果",
+                  "font": {
+                    "size": 13
+                  },
+                  "colour": {
+                    "light": "#146763",
+                    "dark": "#82DBCD"
+                  },
+                  "constraints": {
+                    "region": "top"
+                  }
+                },
+                {
+                  "type": "textarea",
+                  "id": "result",
+                  "editable": false,
+                  "selectable": true,
+                  "disableallsubstitutions": true,
+                  "font": {
+                    "size": 15,
+                    "monospaced": true
+                  },
+                  "textinsets": {
+                    "horizontal": 0,
+                    "vertical": 2
+                  },
+                  "background": null,
+                  "text": "",
+                  "behaviour": {
+                    "scroll": "start"
+                  },
+                  "constraints": {
+                    "region": "centre"
+                  }
+                }
+              ],
+              "padding": 12,
+              "background": {
+                "light": "#64748B13",
+                "dark": "#FFFFFF0D"
+              },
+              "cornerradius": 12,
+              "constraints": {
+                "grid": {
+                  "row": 0,
+                  "col": 1,
+                  "colweight": 0.5,
+                  "rowweight": 1
+                }
+              }
+            }
+          ],
+          "constraints": {
+            "region": "centre"
+          }
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "spacing": 10,
+          "components": [
+            {
+              "type": "label",
+              "text": "在左侧输入内容，按 ⌘↩ 转换",
+              "font": {
+                "size": 13
+              },
+              "id": "status",
+              "colour": "secondaryLabelColor",
+              "constraints": {
+                "region": "centre"
+              }
+            },
+            {
+              "type": "button",
+              "id": "copy",
+              "enabled": false,
+              "text": "复制结果  ⇧⌘C",
+              "shortcut": "⇧⌘C",
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": {
+                    "type": "json",
+                    "src": {
+                      "finish": {
+                        "args": "{var:output}"
+                      }
+                    }
+                  }
+                }
+              ],
+              "constraints": {
+                "region": "right"
+              }
+            }
+          ],
+          "constraints": {
+            "region": "bottom"
+          }
+        }
+      ],
+      "events": [
+        {
+          "triggers": "launched",
+          "action": {
+            "type": "script",
+            "src": "run",
+            "args": [
+              "{value:op.selected.value}",
+              "{value:source.text}"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
