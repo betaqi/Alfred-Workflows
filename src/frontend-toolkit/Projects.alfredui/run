@@ -1,0 +1,95 @@
+#!/usr/bin/python3 -I
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+sys.dont_write_bytecode = True
+folder = Path(__file__).resolve().parent
+sys.path[:0] = [str(folder), str(folder.parent)]
+import projects
+from listeners import scan
+from network import local_url
+
+
+def ports_for(path, rows):
+    return {str(r['port']): r for r in rows if r['uid'] == os.getuid()
+            and (r['cwd'] == path or r['cwd'].startswith(path + '/'))}
+
+
+def message(text):
+    return {'update':{'ids':{'status':{'text':text, 'colour':'systemRedColor'}}}}
+
+
+def listing(paths, selected):
+    try:
+        rows = scan()
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        rows = None
+    home = Path.home().resolve()
+    entries = []
+    for path in paths:
+        ports = ports_for(path, rows or [])
+        state = '●  运行中' if ports else ('○  未监听' if rows is not None else '状态未知')
+        display = projects.display_path(Path(path), home)
+        entries.append({'uid':path, 'payload':path, 'project.text':Path(path).name,
+                        'folder.text':display, 'state.text':state,
+                        'terms':re.sub(r'[/_.-]+',' ',display)+' '+' '.join(ports),
+                        'ports.text':'  '.join(':'+n for n in ports) or '—',
+                        'state.colour':'systemGreenColor' if ports else 'secondaryLabelColor'})
+    data = {'type':'basic','src':'{var:entries}','filter':{'type':'basic',
+            'args':['project.text','folder.text','ports.text','terms'],'match':'{value:search.text}'}}
+    hint = '↑ ↓ 选择    ⌘F 筛选    ⌘B 预览' if rows is not None else '无法读取端口，仍可打开项目'
+    return {'variables':{'entries':entries},'update':{'ids':{
+        'results':{'data':data,'select':selected},
+        'count':{'text':f'共 {len(entries)} 个项目'},
+        'status':{'text':hint,'colour':'secondaryLabelColor'}}}}
+
+
+def choose_port(path, ports):
+    cancel = {'type':'json','src':{'sheet':{'close':'choose'}}}
+    action = {'type':'script','src':'run','args':['preview','{var:chosenPath}','{value:port.selected.value}']}
+    def button(text, task):
+        return dict(type='button',text=text,events=[dict(triggers='actioned',action=task)])
+    view = dict(type='view',layout='inline',direction='vertical',padding=20,spacing=14,components=[
+        dict(type='label',text='选择要预览的端口',font={'size':18}),
+        dict(type='picker',id='port',selected=next(iter(ports)),
+             items=[{'value':k,'text':f"{k}  ·  {r['name']}"} for k,r in ports.items()]),
+        dict(type='view',layout='inline',direction='horizontal',spacing=10,
+             components=[button('取消',cancel),button('浏览器打开',action)])])
+    return {'variables':{'chosenPath':path},'sheet':{'id':'choose','root':view}}
+
+
+def run(op, path='', port=''):
+    paths = [i['arg'] for i in projects.results('',Path.home()) if 'arg' in i]
+    if op == 'refresh':
+        return listing(paths,path)
+    try:
+        if path not in paths:
+            response = message('请选中有效项目，目录已变更时按 ⌘R 刷新')
+        elif op in ('web','term'):
+            projects.launch(op,path)
+            return {'finish':{'args':path}}
+        elif op == 'preview':
+            ports = ports_for(path,scan())
+            if not port and len(ports) > 1:
+                return choose_port(path,ports)
+            row = ports.get(port or next(iter(ports),''))
+            if row:
+                subprocess.run(['/usr/bin/open',local_url(row)],check=True)
+                projects.remember(path)
+                return {'finish':{'args':path}}
+            response = message('未找到对应监听端口，请先启动项目或刷新')
+        else:
+            return message('操作不可用')
+    except (ValueError, OSError, subprocess.SubprocessError, SystemExit):
+        response = message('打开失败，请检查应用或项目状态')
+    if port:
+        response['sheet']={'close':'choose'}
+    return response
+
+
+if __name__ == '__main__':
+    print(json.dumps(run(*sys.argv[1:]),ensure_ascii=False))

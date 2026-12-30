@@ -1,0 +1,108 @@
+{
+  "bundleid": "org.alfredworkflows.simplediff.ui.compare",
+  "variables": {
+    "difftext": ""
+  },
+  "variablesconfig": {
+    "inputdir": {
+      "src": "args[0]",
+      "default": ""
+    }
+  },
+  "window": {
+    "size": {
+      "width": 790,
+      "height": 490
+    },
+    "padding": 16,
+    "movablebybackground": true,
+    "root": {
+      "type": "view",
+      "layout": "border",
+      "spacing": 12,
+      "components": [
+        {
+          "type": "view",
+          "layout": "border",
+          "components": [
+            {
+              "type": "label",
+              "id": "title",
+              "text": "剪贴板对比",
+              "font": {
+                "size": 18
+              },
+              "constraints": {
+                "region": "centre",
+                "position": "centre",
+                "stretch": "horizontal"
+              }
+            },
+            {
+              "type": "label",
+              "text": "上一条 → 最新一条",
+              "colour": "secondaryLabelColor",
+              "constraints": {
+                "region": "right",
+                "position": "centre"
+              }
+            }
+          ],
+          "spacing": 12,
+          "constraints": {
+            "region": "top"
+          }
+        },
+        {
+          "type": "webkitview",
+          "id": "view",
+          "text": "<html></html>",
+          "cornerradius": 8,
+          "constraints": {
+            "region": "centre",
+            "size": {
+              "width": 700,
+              "height": 355
+            }
+          }
+        },
+        {
+          "type": "button",
+          "id": "copy",
+          "text": "复制差异  ↩",
+          "enabled": false,
+          "shortcut": "↩",
+          "events": [
+            {
+              "triggers": "actioned",
+              "action": {
+                "type": "json",
+                "src": {
+                  "finish": {
+                    "args": "{var:difftext}"
+                  }
+                }
+              }
+            }
+          ],
+          "constraints": {
+            "region": "bottom",
+            "position": "right"
+          }
+        }
+      ],
+      "events": [
+        {
+          "triggers": "launched",
+          "action": {
+            "type": "script",
+            "src": "compare.py",
+            "args": [
+              "{var:inputdir}"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

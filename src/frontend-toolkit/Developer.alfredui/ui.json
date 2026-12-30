@@ -1,12 +1,17 @@
 {
   "bundleid": "org.alfredworkflows.frontend.toolkit.panel",
   "variables": {
-    "output": ""
+    "output": "",
+    "clock": ""
   },
   "variablesconfig": {
     "query": {
       "src": "args[0]",
       "default": ""
+    },
+    "initialOp": {
+      "src": "variable",
+      "default": "auto"
     }
   },
   "window": {
@@ -45,7 +50,7 @@
                 {
                   "type": "picker",
                   "id": "op",
-                  "selected": "json",
+                  "selected": "{var:initialOp}",
                   "events": [
                     {
                       "triggers": "changed",
@@ -60,6 +65,10 @@
                     }
                   ],
                   "items": [
+                    {
+                      "value": "auto",
+                      "text": "自动识别"
+                    },
                     {
                       "value": "json",
                       "text": "JSON 格式化"
@@ -146,7 +155,6 @@
                   }
                 },
                 {
-                  "type": "textarea",
                   "id": "source",
                   "editable": true,
                   "selectable": true,
@@ -160,11 +168,13 @@
                     "vertical": 2
                   },
                   "background": null,
-                  "text": "{var:query}",
-                  "behaviour": {
-                    "scroll": "start"
-                  },
+                  "type": "textfield",
                   "focus": true,
+                  "text": "{var:query}",
+                  "multiline": true,
+                  "linebreak": "wrap",
+                  "bordered": false,
+                  "focusring": false,
                   "events": [
                     {
                       "triggers": "changed",
@@ -180,15 +190,40 @@
                                 "enabled": false
                               },
                               "status": {
-                                "text": "按 ⌘↩ 转换",
+                                "text": "停止输入后自动转换",
                                 "colour": "secondaryLabelColor"
                               }
                             }
                           },
                           "variables": {
-                            "output": ""
+                            "output": "",
+                            "clock": ""
                           }
                         }
+                      }
+                    },
+                    {
+                      "triggers": "typingstopped",
+                      "action": {
+                        "type": "script",
+                        "src": "run",
+                        "args": [
+                          "{value:op.selected.value}",
+                          "{value:source.text}"
+                        ]
+                      }
+                    },
+                    {
+                      "triggers": "actioned",
+                      "action": {
+                        "type": "script",
+                        "src": "run",
+                        "args": [
+                          "{value:op.selected.value}",
+                          "{value:source.text}",
+                          "copy",
+                          "{var:clock}"
+                        ]
                       }
                     }
                   ],
@@ -232,7 +267,6 @@
                   }
                 },
                 {
-                  "type": "textarea",
                   "id": "result",
                   "editable": false,
                   "selectable": true,
@@ -246,6 +280,7 @@
                     "vertical": 2
                   },
                   "background": null,
+                  "type": "textarea",
                   "text": "",
                   "behaviour": {
                     "scroll": "start"
@@ -282,7 +317,7 @@
           "components": [
             {
               "type": "label",
-              "text": "在左侧输入内容，按 ⌘↩ 转换",
+              "text": "输入或粘贴内容自动转换，⇧↩ 换行",
               "font": {
                 "size": 13
               },
@@ -296,7 +331,7 @@
               "type": "button",
               "id": "copy",
               "enabled": false,
-              "text": "复制结果  ⇧⌘C",
+              "text": "复制结果  ↩",
               "shortcut": "⇧⌘C",
               "events": [
                 {

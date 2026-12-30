@@ -2,6 +2,7 @@ import sys
 import json
 import os
 from pathlib import Path
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -16,6 +17,10 @@ class ProjectTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.base = Path(temp.name).resolve()
         self.home = self.base/'home'
+        self.history = self.base/'data/recent-projects.json'
+        history = patch.object(projects, 'HISTORY', self.history)
+        history.start()
+        self.addCleanup(history.stop)
         env = patch.dict(os.environ, {'project_roots': ''})
         env.start()
         self.addCleanup(env.stop)
@@ -43,6 +48,50 @@ class ProjectTests(unittest.TestCase):
         self.assertEqual(projects.results('TEAM dash', self.home)[0]['title'], 'dashboard')
         self.assertEqual(projects.results('sample web', self.home)[0]['title'], 'sample-web')
         self.assertFalse(projects.results('nonexistent', self.home)[0]['valid'])
+
+    def test_depth(self):
+        for name in ['Projects/team/group/demo', 'Projects/team/staging/group/deep',
+                     'Projects/team/node_modules/ignored', 'Desktop/sample-web/sub/nested']:
+            path = self.home/name
+            path.mkdir(parents=True)
+            (path/'package.json').touch()
+        self.assertEqual([r['title'] for r in projects.results('group', self.home)], ['demo'])
+        self.assertFalse(projects.results('nested', self.home)[0]['valid'])
+
+    @patch('projects.subprocess.run')
+    def test_recent(self, run):
+        backend = str(self.home/'Desktop/backend')
+        other = self.home/'Projects/team/backend'
+        other.mkdir(parents=True)
+        (other/'pom.xml').touch()
+
+        def paths(query=''):
+            return [row['arg'] for row in projects.results(query, self.home)]
+
+        self.assertFalse(self.history.exists())
+        projects.launch('web', backend)
+        self.assertEqual(paths()[0], backend)
+        projects.launch('term', str(other))
+        self.assertEqual(paths()[:2], [str(other), backend])
+        projects.launch('term', backend)
+        self.assertEqual(paths('back'), [backend, str(other)])
+        self.assertEqual(json.loads(self.history.read_text()), [backend, str(other)])
+        run.side_effect = subprocess.CalledProcessError(1, 'open')
+        with self.assertRaises(subprocess.CalledProcessError):
+            projects.launch('web', str(other))
+        self.assertEqual(paths()[:2], [backend, str(other)])
+        (self.home/'Desktop/backend/pom.xml').unlink()
+        self.assertEqual(paths('backend'), [str(other)])
+
+    @patch('projects.subprocess.run')
+    def test_unavailable_history(self, run):
+        self.history.parent.mkdir()
+        self.history.write_text('incomplete')
+        self.assertEqual(projects.results('sample', self.home)[0]['title'], 'sample-web')
+        self.history.unlink()
+        self.history.mkdir()
+        projects.launch('web', str(self.home/'Desktop/backend'))
+        run.assert_called_once()
 
     def test_paths(self):
         item, = projects.results('示例 vue', self.home)

@@ -6,6 +6,18 @@ import time
 from urllib.parse import quote, unquote
 
 
+def detect(text):
+    value = text.strip()
+    if value.startswith(('{', '[')):
+        return 'json'
+    if re.fullmatch(r'[0-9]{10}([0-9]{3})?|[0-9]{4}-[0-9]{2}-[0-9]{2}([ Tt].*)?', value):
+        return 'time'
+    if re.fullmatch(r'#[0-9a-f]+|rgba?\(.*\)', value, re.I):
+        return 'color'
+    if re.search(r'%[0-9a-fA-F]{2}', value):
+        return 'url_decode'
+
+
 def _time(text):
     try:
         if re.fullmatch(r'[0-9]{10}([0-9]{3})?', text):

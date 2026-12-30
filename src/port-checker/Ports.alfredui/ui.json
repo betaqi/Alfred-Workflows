@@ -1,0 +1,667 @@
+{
+  "bundleid": "org.alfredworkflows.portchecker.ui.panel",
+  "variablesconfig": {
+    "query": {
+      "src": "args[0]",
+      "default": ""
+    }
+  },
+  "window": {
+    "size": {
+      "width": 886,
+      "height": 540
+    },
+    "padding": 16,
+    "movablebybackground": true,
+    "root": {
+      "type": "view",
+      "layout": "border",
+      "spacing": 10,
+      "components": [
+        {
+          "type": "view",
+          "layout": "border",
+          "spacing": 10,
+          "components": [
+            {
+              "type": "view",
+              "layout": "border",
+              "spacing": 10,
+              "components": [
+                {
+                  "type": "label",
+                  "text": "本机监听端口",
+                  "font": {
+                    "size": 20
+                  },
+                  "constraints": {
+                    "region": "centre",
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  }
+                },
+                {
+                  "type": "view",
+                  "layout": "inline",
+                  "direction": "horizontal",
+                  "spacing": 10,
+                  "components": [
+                    {
+                      "type": "label",
+                      "text": "正在读取…",
+                      "font": {
+                        "size": 13
+                      },
+                      "colour": "secondaryLabelColor",
+                      "id": "count",
+                      "constraints": {
+                        "position": "centre",
+                        "stretch": "horizontal"
+                      }
+                    },
+                    {
+                      "type": "button",
+                      "id": "refresh",
+                      "text": "刷新  ⌘R",
+                      "events": [
+                        {
+                          "triggers": "actioned",
+                          "action": {
+                            "type": "script",
+                            "src": "actions.py",
+                            "args": [
+                              "refresh",
+                              "{value:results.selected.payload}"
+                            ]
+                          }
+                        }
+                      ],
+                      "shortcut": "⌘R"
+                    }
+                  ],
+                  "constraints": {
+                    "region": "right"
+                  }
+                }
+              ],
+              "constraints": {
+                "region": "top"
+              }
+            },
+            {
+              "type": "view",
+              "layout": "border",
+              "spacing": 10,
+              "components": [
+                {
+                  "type": "textfield",
+                  "id": "search",
+                  "focus": true,
+                  "placeholder": "筛选端口、项目、进程或 PID",
+                  "text": "{var:query}",
+                  "font": {
+                    "size": 16
+                  },
+                  "bordered": false,
+                  "background": null,
+                  "focusring": false,
+                  "textinsets": {
+                    "horizontal": 8,
+                    "vertical": 6
+                  },
+                  "events": [
+                    {
+                      "triggers": "changed",
+                      "action": {
+                        "type": "function",
+                        "src": "results",
+                        "args": "filterdata"
+                      }
+                    },
+                    {
+                      "triggers": "actioned",
+                      "action": {
+                        "type": "script",
+                        "src": "actions.py",
+                        "args": [
+                          "web",
+                          "{value:results.selected.payload}"
+                        ]
+                      }
+                    }
+                  ],
+                  "constraints": {
+                    "region": "centre",
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  }
+                }
+              ],
+              "background": {
+                "light": "#64748B13",
+                "dark": "#FFFFFF0D"
+              },
+              "cornerradius": 8,
+              "padding": 4,
+              "constraints": {
+                "region": "centre"
+              }
+            }
+          ],
+          "constraints": {
+            "region": "top"
+          }
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "spacing": 2,
+          "components": [
+            {
+              "type": "view",
+              "layout": "border",
+              "spacing": 10,
+              "components": [
+                {
+                  "type": "view",
+                  "layout": "border",
+                  "spacing": 10,
+                  "components": [
+                    {
+                      "type": "label",
+                      "text": "端口",
+                      "font": {
+                        "size": 13
+                      },
+                      "colour": "secondaryLabelColor",
+                      "constraints": {
+                        "region": "left",
+                        "size": {
+                          "width": 78
+                        },
+                        "position": "centre",
+                        "stretch": "horizontal"
+                      }
+                    },
+                    {
+                      "type": "label",
+                      "text": "项目 / 目录",
+                      "font": {
+                        "size": 13
+                      },
+                      "colour": "secondaryLabelColor",
+                      "constraints": {
+                        "region": "centre",
+                        "position": "centre",
+                        "stretch": "horizontal"
+                      }
+                    }
+                  ],
+                  "constraints": {
+                    "region": "left",
+                    "size": {
+                      "width": 354
+                    },
+                    "insets": {
+                      "left": 7
+                    }
+                  }
+                },
+                {
+                  "type": "label",
+                  "text": "进程",
+                  "font": {
+                    "size": 13
+                  },
+                  "colour": "secondaryLabelColor",
+                  "constraints": {
+                    "region": "centre",
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  }
+                },
+                {
+                  "type": "view",
+                  "layout": "border",
+                  "spacing": 10,
+                  "components": [
+                    {
+                      "type": "label",
+                      "text": "PID",
+                      "font": {
+                        "size": 13
+                      },
+                      "colour": "secondaryLabelColor",
+                      "constraints": {
+                        "region": "left",
+                        "size": {
+                          "width": 87
+                        },
+                        "position": "centre",
+                        "stretch": "horizontal"
+                      }
+                    },
+                    {
+                      "type": "label",
+                      "text": "状态",
+                      "font": {
+                        "size": 13
+                      },
+                      "colour": "secondaryLabelColor",
+                      "constraints": {
+                        "region": "centre",
+                        "position": "centre",
+                        "stretch": "horizontal"
+                      }
+                    }
+                  ],
+                  "constraints": {
+                    "region": "right",
+                    "size": {
+                      "width": 180
+                    },
+                    "insets": {
+                      "right": 7
+                    }
+                  }
+                }
+              ],
+              "padding": 5,
+              "cornerradius": 8,
+              "constraints": {
+                "region": "top"
+              }
+            },
+            {
+              "type": "dataview",
+              "id": "results",
+              "padding": 2,
+              "spacing": 2,
+              "placeholder": "没有匹配的 TCP 监听端口",
+              "cell": {
+                "height": 36,
+                "root": {
+                  "type": "view",
+                  "layout": "border",
+                  "spacing": 10,
+                  "components": [
+                    {
+                      "type": "view",
+                      "layout": "border",
+                      "spacing": 10,
+                      "components": [
+                        {
+                          "type": "label",
+                          "text": "",
+                          "font": {
+                            "size": 15,
+                            "monospaced": "digits"
+                          },
+                          "id": "port",
+                          "constraints": {
+                            "region": "left",
+                            "size": {
+                              "width": 78
+                            },
+                            "position": "centre",
+                            "stretch": "horizontal"
+                          }
+                        },
+                        {
+                          "type": "label",
+                          "text": "",
+                          "font": {
+                            "size": 15
+                          },
+                          "id": "project",
+                          "constraints": {
+                            "region": "centre",
+                            "position": "centre",
+                            "stretch": "horizontal"
+                          }
+                        }
+                      ],
+                      "constraints": {
+                        "region": "left",
+                        "size": {
+                          "width": 354
+                        },
+                        "insets": {
+                          "left": 7
+                        }
+                      }
+                    },
+                    {
+                      "type": "label",
+                      "text": "",
+                      "font": {
+                        "size": 15
+                      },
+                      "id": "process",
+                      "constraints": {
+                        "region": "centre",
+                        "position": "centre",
+                        "stretch": "horizontal"
+                      }
+                    },
+                    {
+                      "type": "view",
+                      "layout": "border",
+                      "spacing": 10,
+                      "components": [
+                        {
+                          "type": "label",
+                          "text": "",
+                          "font": {
+                            "size": 15,
+                            "monospaced": "digits"
+                          },
+                          "id": "pid",
+                          "constraints": {
+                            "region": "left",
+                            "size": {
+                              "width": 87
+                            },
+                            "position": "centre",
+                            "stretch": "horizontal"
+                          }
+                        },
+                        {
+                          "type": "label",
+                          "text": "●  监听中",
+                          "font": {
+                            "size": 13
+                          },
+                          "id": "state",
+                          "constraints": {
+                            "region": "centre",
+                            "position": "centre",
+                            "stretch": "horizontal"
+                          }
+                        }
+                      ],
+                      "constraints": {
+                        "region": "right",
+                        "size": {
+                          "width": 180
+                        },
+                        "insets": {
+                          "right": 7
+                        }
+                      }
+                    }
+                  ],
+                  "padding": 5,
+                  "cornerradius": 8,
+                  "id": "entry"
+                },
+                "init": {
+                  "entry.background": null,
+                  "port.colour": {
+                    "light": "#146763",
+                    "dark": "#82DBCD"
+                  },
+                  "project.colour": "labelColor",
+                  "process.colour": "labelColor",
+                  "pid.colour": "secondaryLabelColor",
+                  "state.colour": {
+                    "light": "#167657",
+                    "dark": "#6BDDB4"
+                  }
+                },
+                "selected": {
+                  "entry.background": "alfredSelectedResultBackgroundColor",
+                  "port.colour": "alfredSelectedResultTextColor",
+                  "project.colour": "alfredSelectedResultTextColor",
+                  "process.colour": "alfredSelectedResultTextColor",
+                  "pid.colour": "alfredSelectedResultTextColor",
+                  "state.colour": "alfredSelectedResultTextColor"
+                }
+              },
+              "data": {
+                "type": "basic",
+                "src": []
+              },
+              "events": [
+                {
+                  "triggers": "changed",
+                  "action": {
+                    "type": "json",
+                    "src": {
+                      "update": {
+                        "ids": {
+                          "details": {
+                            "text": "{var:selectedDetail}"
+                          }
+                        }
+                      }
+                    },
+                    "variables": {
+                      "selectedDetail": "{value:results.selected.details}"
+                    }
+                  }
+                }
+              ],
+              "constraints": {
+                "region": "centre"
+              }
+            }
+          ],
+          "constraints": {
+            "region": "centre"
+          }
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "spacing": 10,
+          "components": [
+            {
+              "type": "view",
+              "layout": "border",
+              "spacing": 10,
+              "components": [
+                {
+                  "type": "label",
+                  "text": "",
+                  "font": {
+                    "size": 13
+                  },
+                  "id": "details",
+                  "colour": "secondaryLabelColor",
+                  "constraints": {
+                    "region": "centre",
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  }
+                }
+              ],
+              "padding": 9,
+              "cornerradius": 7,
+              "background": {
+                "light": "#64748B13",
+                "dark": "#FFFFFF0D"
+              },
+              "constraints": {
+                "region": "top"
+              }
+            },
+            {
+              "type": "view",
+              "layout": "border",
+              "spacing": 10,
+              "components": [
+                {
+                  "type": "button",
+                  "id": "ask",
+                  "text": "结束进程…",
+                  "events": [
+                    {
+                      "triggers": "actioned",
+                      "action": {
+                        "type": "script",
+                        "src": "actions.py",
+                        "args": [
+                          "ask",
+                          "{value:results.selected.payload}"
+                        ]
+                      }
+                    }
+                  ],
+                  "constraints": {
+                    "region": "left"
+                  }
+                },
+                {
+                  "type": "label",
+                  "text": "正在读取监听端口…",
+                  "font": {
+                    "size": 13
+                  },
+                  "id": "status",
+                  "colour": "secondaryLabelColor",
+                  "constraints": {
+                    "region": "centre",
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  }
+                },
+                {
+                  "type": "view",
+                  "layout": "inline",
+                  "direction": "horizontal",
+                  "spacing": 10,
+                  "components": [
+                    {
+                      "type": "button",
+                      "id": "local",
+                      "text": "复制本机  ⌘C",
+                      "events": [
+                        {
+                          "triggers": "actioned",
+                          "action": {
+                            "type": "script",
+                            "src": "actions.py",
+                            "args": [
+                              "local",
+                              "{value:results.selected.payload}"
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "button",
+                      "id": "lan",
+                      "text": "局域网  ⌘L",
+                      "events": [
+                        {
+                          "triggers": "actioned",
+                          "action": {
+                            "type": "script",
+                            "src": "actions.py",
+                            "args": [
+                              "lan",
+                              "{value:results.selected.payload}"
+                            ]
+                          }
+                        }
+                      ],
+                      "shortcut": "⌘L"
+                    },
+                    {
+                      "type": "button",
+                      "id": "qr",
+                      "text": "二维码",
+                      "events": [
+                        {
+                          "triggers": "actioned",
+                          "action": {
+                            "type": "script",
+                            "src": "actions.py",
+                            "args": [
+                              "qr",
+                              "{value:results.selected.payload}"
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "button",
+                      "id": "web",
+                      "text": "浏览器打开  ↩",
+                      "events": [
+                        {
+                          "triggers": "actioned",
+                          "action": {
+                            "type": "script",
+                            "src": "actions.py",
+                            "args": [
+                              "web",
+                              "{value:results.selected.payload}"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "constraints": {
+                    "region": "right"
+                  }
+                }
+              ],
+              "constraints": {
+                "region": "centre"
+              }
+            }
+          ],
+          "constraints": {
+            "region": "bottom"
+          }
+        }
+      ],
+      "events": [
+        {
+          "triggers": "launched",
+          "action": {
+            "type": "script",
+            "src": "actions.py",
+            "args": [
+              "refresh"
+            ]
+          }
+        }
+      ],
+      "shortcuts": [
+        {
+          "shortcut": "↑",
+          "action": {
+            "type": "function",
+            "src": "results",
+            "args": "selectprevious"
+          }
+        },
+        {
+          "shortcut": "↓",
+          "action": {
+            "type": "function",
+            "src": "results",
+            "args": "selectnext"
+          }
+        },
+        {
+          "shortcut": "⌘C",
+          "action": {
+            "type": "script",
+            "src": "actions.py",
+            "args": [
+              "local",
+              "{value:results.selected.payload}"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

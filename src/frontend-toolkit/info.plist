@@ -9,7 +9,7 @@
 	<key>createdby</key>
 	<string>Alfred Workflows</string>
 	<key>version</key>
-	<string>1.0.0</string>
+	<string>1.1.0</string>
 	<key>description</key>
 	<string>p 启动项目 · dev 本地转换 · gh / npm / mdn / vue 快捷搜索</string>
 	<key>disabled</key>
@@ -18,100 +18,56 @@
 	<array>
 		<dict>
 			<key>type</key>
-			<string>alfred.workflow.input.scriptfilter</string>
+			<string>alfred.workflow.input.keyword</string>
 			<key>config</key>
 			<dict>
-				<key>alfredfiltersresults</key>
-				<false/>
-				<key>alfredfiltersresultsmatchmode</key>
-				<integer>0</integer>
-				<key>argumenttreatemptyqueryasnil</key>
-				<false/>
-				<key>argumenttrimmode</key>
-				<integer>0</integer>
-				<key>argumenttype</key>
-				<integer>1</integer>
-				<key>escaping</key>
-				<integer>102</integer>
 				<key>keyword</key>
 				<string>p</string>
-				<key>queuedelaycustom</key>
-				<integer>3</integer>
-				<key>queuedelayimmediatelyinitially</key>
-				<true/>
-				<key>queuedelaymode</key>
-				<integer>0</integer>
-				<key>queuemode</key>
+				<key>argumenttype</key>
 				<integer>1</integer>
-				<key>runningsubtext</key>
-				<string>正在查找项目…</string>
-				<key>script</key>
-				<string>./projects.py list "$1"</string>
-				<key>scriptargtype</key>
-				<integer>1</integer>
-				<key>scriptfile</key>
-				<string></string>
-				<key>skipuniversalaction</key>
-				<true/>
-				<key>subtext</key>
-				<string>按项目名筛选    ↩ WebStorm    ⌘↩ Ghostty</string>
-				<key>title</key>
-				<string>项目快速启动</string>
-				<key>type</key>
-				<integer>11</integer>
 				<key>withspace</key>
 				<true/>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>text</key>
+				<string>项目快速启动</string>
+				<key>subtext</key>
+				<string>查看运行状态和端口，打开项目或预览网页</string>
 			</dict>
 			<key>uid</key>
-			<string>7BDDC148-9E0A-536F-A316-305B0032DA09</string>
+			<string>70CEEA59-E75F-59B7-98D5-C99BDAAEB619</string>
 			<key>version</key>
-			<integer>3</integer>
+			<integer>1</integer>
 		</dict>
 		<dict>
 			<key>type</key>
-			<string>alfred.workflow.action.script</string>
+			<string>alfred.workflow.userinterface.alfredui</string>
 			<key>config</key>
 			<dict>
-				<key>script</key>
-				<string>./projects.py web "$1"</string>
-				<key>type</key>
-				<integer>11</integer>
-				<key>scriptargtype</key>
-				<integer>1</integer>
-				<key>scriptfile</key>
-				<string></string>
-				<key>escaping</key>
-				<integer>102</integer>
-				<key>concurrently</key>
+				<key>launchmode</key>
+				<integer>0</integer>
+				<key>path</key>
+				<string>Projects.alfredui</string>
+				<key>stackview</key>
 				<false/>
 			</dict>
 			<key>uid</key>
-			<string>87BEA7FC-E20B-575F-A74D-76E0D253BCC4</string>
+			<string>D2BBCC78-F77E-5123-83E7-A1E81677F05C</string>
 			<key>version</key>
-			<integer>2</integer>
+			<integer>1</integer>
 		</dict>
 		<dict>
 			<key>type</key>
-			<string>alfred.workflow.action.script</string>
+			<string>alfred.workflow.utility.hidealfred</string>
 			<key>config</key>
 			<dict>
-				<key>script</key>
-				<string>./projects.py term "$1"</string>
-				<key>type</key>
-				<integer>11</integer>
-				<key>scriptargtype</key>
-				<integer>1</integer>
-				<key>scriptfile</key>
-				<string></string>
-				<key>escaping</key>
-				<integer>102</integer>
-				<key>concurrently</key>
+				<key>unstackview</key>
 				<false/>
 			</dict>
 			<key>uid</key>
-			<string>C7FAF616-CE1A-5D9A-9473-475C34C59380</string>
+			<string>6972E67D-6041-5F10-8911-908DDE758DDA</string>
 			<key>version</key>
-			<integer>2</integer>
+			<integer>1</integer>
 		</dict>
 		<dict>
 			<key>type</key>
@@ -129,10 +85,31 @@
 				<key>text</key>
 				<string>前端开发工具箱</string>
 				<key>subtext</key>
-				<string>JSON  ·  URL  ·  Base64  ·  时间戳  ·  颜色</string>
+				<string>自动识别  ·  JSON  ·  URL  ·  Base64  ·  时间戳  ·  颜色</string>
 			</dict>
 			<key>uid</key>
 			<string>D087ABA0-0520-5ED7-9E11-E7B3C01D6E34</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.universalaction</string>
+			<key>config</key>
+			<dict>
+				<key>acceptsfiles</key>
+				<false/>
+				<key>acceptsmulti</key>
+				<integer>0</integer>
+				<key>acceptstext</key>
+				<true/>
+				<key>acceptsurls</key>
+				<false/>
+				<key>name</key>
+				<string>智能转换</string>
+			</dict>
+			<key>uid</key>
+			<string>CB1EDDFA-903F-5471-A70A-550ADE374228</string>
 			<key>version</key>
 			<integer>1</integer>
 		</dict>
@@ -159,6 +136,26 @@
 		</dict>
 		<dict>
 			<key>type</key>
+			<string>alfred.workflow.utility.argument</string>
+			<key>config</key>
+			<dict>
+				<key>argument</key>
+				<string></string>
+				<key>passthroughargument</key>
+				<true/>
+				<key>variables</key>
+				<dict>
+					<key>initialOp</key>
+					<string>json</string>
+				</dict>
+			</dict>
+			<key>uid</key>
+			<string>6F069679-FBF1-5EA1-AD39-0DBABB63D0F7</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>type</key>
 			<string>alfred.workflow.userinterface.alfredui</string>
 			<key>config</key>
 			<dict>
@@ -170,7 +167,7 @@
 				<false/>
 			</dict>
 			<key>uid</key>
-			<string>7D358C48-C8F2-5E18-97CF-EECE66FC1502</string>
+			<string>EE2199BD-0AB6-50AD-9A4A-EA3A4FFF87A9</string>
 			<key>version</key>
 			<integer>1</integer>
 		</dict>
@@ -183,7 +180,7 @@
 				<false/>
 			</dict>
 			<key>uid</key>
-			<string>E3D1D1AD-E7BD-5580-AA62-180220D2F24E</string>
+			<string>999A3249-9843-52A7-A288-E98599BF59BA</string>
 			<key>version</key>
 			<integer>1</integer>
 		</dict>
@@ -202,7 +199,7 @@
 				<false/>
 			</dict>
 			<key>uid</key>
-			<string>2E64C4F2-CAEC-54C3-BBF2-60D1CF283540</string>
+			<string>B93A0BF0-33B5-50CB-BC14-E8A48E9B8D27</string>
 			<key>version</key>
 			<integer>3</integer>
 		</dict>
@@ -385,26 +382,26 @@
 	</array>
 	<key>uidata</key>
 	<dict>
-		<key>7BDDC148-9E0A-536F-A316-305B0032DA09</key>
+		<key>70CEEA59-E75F-59B7-98D5-C99BDAAEB619</key>
 		<dict>
 			<key>xpos</key>
 			<real>75.0</real>
 			<key>ypos</key>
 			<real>130.0</real>
 		</dict>
-		<key>87BEA7FC-E20B-575F-A74D-76E0D253BCC4</key>
+		<key>D2BBCC78-F77E-5123-83E7-A1E81677F05C</key>
 		<dict>
 			<key>xpos</key>
 			<real>345.0</real>
 			<key>ypos</key>
-			<real>60.0</real>
+			<real>130.0</real>
 		</dict>
-		<key>C7FAF616-CE1A-5D9A-9473-475C34C59380</key>
+		<key>6972E67D-6041-5F10-8911-908DDE758DDA</key>
 		<dict>
 			<key>xpos</key>
-			<real>345.0</real>
+			<real>565.0</real>
 			<key>ypos</key>
-			<real>200.0</real>
+			<real>130.0</real>
 		</dict>
 		<key>D087ABA0-0520-5ED7-9E11-E7B3C01D6E34</key>
 		<dict>
@@ -413,6 +410,13 @@
 			<key>ypos</key>
 			<real>350.0</real>
 		</dict>
+		<key>CB1EDDFA-903F-5471-A70A-550ADE374228</key>
+		<dict>
+			<key>xpos</key>
+			<real>75.0</real>
+			<key>ypos</key>
+			<real>260.0</real>
+		</dict>
 		<key>309AFE20-10E0-5B52-822F-7FC8111FFDEA</key>
 		<dict>
 			<key>xpos</key>
@@ -420,26 +424,33 @@
 			<key>ypos</key>
 			<real>490.0</real>
 		</dict>
-		<key>7D358C48-C8F2-5E18-97CF-EECE66FC1502</key>
+		<key>6F069679-FBF1-5EA1-AD39-0DBABB63D0F7</key>
 		<dict>
 			<key>xpos</key>
-			<real>345.0</real>
+			<real>265.0</real>
 			<key>ypos</key>
-			<real>420.0</real>
+			<real>490.0</real>
 		</dict>
-		<key>E3D1D1AD-E7BD-5580-AA62-180220D2F24E</key>
+		<key>EE2199BD-0AB6-50AD-9A4A-EA3A4FFF87A9</key>
 		<dict>
 			<key>xpos</key>
-			<real>565.0</real>
+			<real>450.0</real>
 			<key>ypos</key>
-			<real>420.0</real>
+			<real>400.0</real>
 		</dict>
-		<key>2E64C4F2-CAEC-54C3-BBF2-60D1CF283540</key>
+		<key>999A3249-9843-52A7-A288-E98599BF59BA</key>
 		<dict>
 			<key>xpos</key>
-			<real>760.0</real>
+			<real>645.0</real>
 			<key>ypos</key>
-			<real>420.0</real>
+			<real>400.0</real>
+		</dict>
+		<key>B93A0BF0-33B5-50CB-BC14-E8A48E9B8D27</key>
+		<dict>
+			<key>xpos</key>
+			<real>840.0</real>
+			<key>ypos</key>
+			<real>400.0</real>
 		</dict>
 		<key>A714F873-7CA2-5809-A496-4ABBB1A62268</key>
 		<dict>
@@ -500,34 +511,50 @@
 	</dict>
 	<key>connections</key>
 	<dict>
-		<key>7BDDC148-9E0A-536F-A316-305B0032DA09</key>
+		<key>70CEEA59-E75F-59B7-98D5-C99BDAAEB619</key>
 		<array>
 			<dict>
 				<key>destinationuid</key>
-				<string>87BEA7FC-E20B-575F-A74D-76E0D253BCC4</string>
+				<string>D2BBCC78-F77E-5123-83E7-A1E81677F05C</string>
 				<key>modifiers</key>
 				<integer>0</integer>
 				<key>modifiersubtext</key>
 				<string></string>
 				<key>vitoclose</key>
-				<false/>
+				<true/>
 			</dict>
+		</array>
+		<key>D2BBCC78-F77E-5123-83E7-A1E81677F05C</key>
+		<array>
 			<dict>
 				<key>destinationuid</key>
-				<string>C7FAF616-CE1A-5D9A-9473-475C34C59380</string>
+				<string>6972E67D-6041-5F10-8911-908DDE758DDA</string>
 				<key>modifiers</key>
-				<integer>1048576</integer>
+				<integer>0</integer>
 				<key>modifiersubtext</key>
-				<string>在 Ghostty 打开项目</string>
+				<string></string>
 				<key>vitoclose</key>
-				<false/>
+				<true/>
 			</dict>
 		</array>
 		<key>D087ABA0-0520-5ED7-9E11-E7B3C01D6E34</key>
 		<array>
 			<dict>
 				<key>destinationuid</key>
-				<string>7D358C48-C8F2-5E18-97CF-EECE66FC1502</string>
+				<string>EE2199BD-0AB6-50AD-9A4A-EA3A4FFF87A9</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<true/>
+			</dict>
+		</array>
+		<key>CB1EDDFA-903F-5471-A70A-550ADE374228</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>EE2199BD-0AB6-50AD-9A4A-EA3A4FFF87A9</string>
 				<key>modifiers</key>
 				<integer>0</integer>
 				<key>modifiersubtext</key>
@@ -540,7 +567,7 @@
 		<array>
 			<dict>
 				<key>destinationuid</key>
-				<string>7D358C48-C8F2-5E18-97CF-EECE66FC1502</string>
+				<string>6F069679-FBF1-5EA1-AD39-0DBABB63D0F7</string>
 				<key>modifiers</key>
 				<integer>0</integer>
 				<key>modifiersubtext</key>
@@ -549,11 +576,24 @@
 				<true/>
 			</dict>
 		</array>
-		<key>7D358C48-C8F2-5E18-97CF-EECE66FC1502</key>
+		<key>6F069679-FBF1-5EA1-AD39-0DBABB63D0F7</key>
 		<array>
 			<dict>
 				<key>destinationuid</key>
-				<string>E3D1D1AD-E7BD-5580-AA62-180220D2F24E</string>
+				<string>EE2199BD-0AB6-50AD-9A4A-EA3A4FFF87A9</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>EE2199BD-0AB6-50AD-9A4A-EA3A4FFF87A9</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>999A3249-9843-52A7-A288-E98599BF59BA</string>
 				<key>modifiers</key>
 				<integer>0</integer>
 				<key>modifiersubtext</key>
@@ -562,11 +602,11 @@
 				<true/>
 			</dict>
 		</array>
-		<key>E3D1D1AD-E7BD-5580-AA62-180220D2F24E</key>
+		<key>999A3249-9843-52A7-A288-E98599BF59BA</key>
 		<array>
 			<dict>
 				<key>destinationuid</key>
-				<string>2E64C4F2-CAEC-54C3-BBF2-60D1CF283540</string>
+				<string>B93A0BF0-33B5-50CB-BC14-E8A48E9B8D27</string>
 				<key>modifiers</key>
 				<integer>0</integer>
 				<key>modifiersubtext</key>
@@ -656,11 +696,11 @@
 	<key>readme</key>
 	<string># 前端开发工具箱
 
-`p` 按项目名或上级目录筛选。↩ 在 WebStorm 打开，⌘↩ 在 Ghostty 打开。默认在 ~/Desktop 和 ~/Projects 下搜索两层。可在工作流设置中修改项目根目录，每行一个。
+`p` 回车打开项目面板，⌘F 按项目、目录或端口筛选。↩ 在 WebStorm 打开，⌘↩ 在 Ghostty 打开，列表中 ⌥↩ 或 ⌘B 用浏览器预览 HTTP 服务，⌘R 刷新。按进程工作目录匹配 TCP 监听端口。默认在 ~/Desktop 和 ~/Projects 下搜索三层。可在工作流设置中修改项目根目录，每行一个。最近通过 `p` 打开的项目优先显示，其余项目前端优先。
 
-`dev` 打开本地转换面板，支持 JSON、URL、Base64、时间戳和颜色。选择操作后按 ⌘↩ 转换，⇧⌘C 复制结果。时间戳支持秒和毫秒，输入留空可取当前时间。
+`dev` 自动识别并转换 JSON、时间戳、颜色和 URL 编码，支持手动选择格式及 Base64。↩ 复制结果并关闭，⇧↩ 换行，⌘↩ 重新转换。
 
-选中文字后用 Alfred 通用操作中的「JSON 格式化」预览结果。仅在复制时写入剪贴板。
+选中文字后可用 Alfred 通用操作中的「智能转换」或「JSON 格式化」。仅在复制时写入剪贴板。
 
 `gh` 搜 GitHub 仓库，`npm` 搜软件包，`mdn` 搜 MDN 中文文档，`vue` 通过 Google 仅搜索 cn.vuejs.org。按回车后在浏览器中搜索。
 

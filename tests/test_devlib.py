@@ -1,14 +1,50 @@
 import sys
-from pathlib import Path
 import json
+from pathlib import Path
+import subprocess
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'src'/'frontend-toolkit/Developer.alfredui'))
+PANEL = Path(__file__).resolve().parents[1]/'src'/'frontend-toolkit/Developer.alfredui'
+sys.path.insert(0, str(PANEL))
 from devlib import transform
 
 
 class DevTests(unittest.TestCase):
+    def run_panel(self, *args):
+        return json.loads(subprocess.check_output([str(PANEL/'run'), *args]))
+
+    def test_auto(self):
+        for raw, op in [
+            ('  {"url":"%20","time":1735689600000}', 'json'),
+            ('[1,\n  2]', 'json'), ('1735689600', 'time'), ('1735689600000', 'time'),
+            ('2024-01-01T00:00:00Z', 'time'), ('#1677ff', 'color'),
+            ('rgba(1,2,3,0.5)', 'color'), ('%E4%B8%AD', 'url_decode'),
+        ]:
+            with self.subTest(raw=raw):
+                response = self.run_panel('auto', raw)
+                self.assertEqual(response['variables']['output'], transform(op, raw))
+                self.assertTrue(response['update']['ids']['copy']['enabled'])
+                self.assertNotIn('finish', response)
+
+    def test_auto_copy(self):
+        for raw in ['', 'hello', '5Lit5paH', '{"url":"%20",}', '%FF', '%00']:
+            with self.subTest(raw=raw):
+                response = self.run_panel('auto', raw, 'copy', '旧结果')
+                self.assertFalse(response['update']['ids']['copy']['enabled'])
+                self.assertEqual(response['variables']['output'], '')
+                self.assertNotIn('finish', response)
+        for op, raw, expected in [('auto', '#1677ff', 'rgb(22, 119, 255)'),
+                                  ('url_encode', '#1677ff', '%231677ff'),
+                                  ('b64_decode', '5Lit5paH', '中文')]:
+            response = self.run_panel(op, raw, 'copy', '旧结果')
+            self.assertEqual(response['variables']['output'], expected)
+            self.assertEqual(response['finish'], {'args':'{var:output}'})
+        now = self.run_panel('time', '')['variables']
+        stamp = now['clock']
+        self.assertEqual(stamp, now['output'])
+        self.assertEqual(self.run_panel('time', '', 'copy', stamp)['variables']['output'], stamp)
+
     def test_url(self):
         raw = "中 文+%/?#:=&!~*'()-._"
         encoded = "%E4%B8%AD%20%E6%96%87%2B%25%2F%3F%23%3A%3D%26!~*'()-._"

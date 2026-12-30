@@ -4,13 +4,36 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
 DEFAULT_ROOTS = '~/Desktop\n~/Projects'
 SKIP = {'node_modules', 'target', 'venv', 'build', 'dist', 'vendor', 'out'}
 MARKERS = {'.git', 'package.json', 'pom.xml', 'pyproject.toml', 'build.gradle', 'build.gradle.kts'}
+HISTORY = Path(os.getenv('alfred_workflow_data') or
+               Path.home()/'Library/Application Support/Alfred/Workflow Data/org.alfredworkflows.frontend.toolkit')/'recent-projects.json'
 
 
-def discover(root, depth=2):
+def recent_paths():
+    try:
+        paths = json.loads(HISTORY.read_text())
+    except (OSError, ValueError):
+        return []
+    return paths if isinstance(paths, list) and all(isinstance(p, str) for p in paths) else []
+
+
+def remember(path):
+    paths = [path] + [p for p in recent_paths() if p != path]
+    try:
+        HISTORY.parent.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=HISTORY.parent) as folder:
+            pending = Path(folder)/HISTORY.name
+            pending.write_text(json.dumps(paths, ensure_ascii=False))
+            pending.replace(HISTORY)
+    except OSError:
+        pass  # The project has already opened even if history cannot be saved.
+
+
+def discover(root, depth=3):
     try:
         entries = os.scandir(root)
     except OSError:
@@ -52,18 +75,23 @@ def project_roots(home):
     return roots
 
 
+def display_path(path, home):
+    return f'~/{path.relative_to(home)}' if path.is_relative_to(home) else str(path)
+
+
 def results(query, home):
     home = home.resolve()
     terms = query.casefold().split()
+    recent = {path: i for i, path in enumerate(recent_paths())}
     matches = {}
     for root in project_roots(home):
         for path, frontend, modified in discover(root):
             project = str(path.relative_to(root)).casefold()
             if all(t in project for t in terms):
-                matches[path] = (not frontend, -modified, path)
+                matches[path] = (recent.get(str(path), len(recent)), not frontend, -modified, path)
     items = []
-    for _, _, path in sorted(matches.values()):
-        display = f'~/{path.relative_to(home)}' if path.is_relative_to(home) else str(path)
+    for _, _, _, path in sorted(matches.values()):
+        display = display_path(path, home)
         items.append({'title': path.name, 'arg': str(path),
                       'subtitle': f'{display}    ↩ WebStorm    ⌘↩ Ghostty',
                       'mods': {'cmd': {'arg': str(path), 'subtitle': f'用 Ghostty 打开 {display}'}}})
@@ -81,6 +109,7 @@ def launch(action, path):
     else:
         raise SystemExit('未知操作')
     subprocess.run(['/usr/bin/open', *args], check=True)
+    remember(path)
 
 
 if __name__ == '__main__':

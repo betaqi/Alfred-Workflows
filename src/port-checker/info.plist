@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>name</key>
+	<string>Port Checker · Alfred UI</string>
+	<key>version</key>
+	<string>1.1.0.2</string>
+	<key>bundleid</key>
+	<string>org.alfredworkflows.portchecker.ui</string>
+	<key>createdby</key>
+	<string>Stephen Millard / Alfred Workflows</string>
+	<key>description</key>
+	<string>查看本机 TCP 端口、项目和进程，打开网页或确认退出</string>
+	<key>webaddress</key>
+	<string>https://www.thoughtasylum.com/software/port-checker/</string>
+	<key>disabled</key>
+	<false/>
+	<key>readme</key>
+	<string># Port Checker · Alfred UI
+
+`port` 列出本机可见的 TCP 监听端口。`port 5173` 或输入项目目录名、进程名、PID 筛选。项目名取自进程工作目录最后一级，底部显示监听地址与目录。
+
+↑ ↓ 选择，⌘R 刷新，↩ 使用浏览器尝试通过 HTTP 打开。只适合提供 HTTP 服务的端口。
+
+⌘C 复制本机地址，⌘L 复制局域网地址并关闭。点击「二维码」可用同一局域网的手机扫码预览。仅监听本机的服务需先自行开启局域网监听。
+
+「结束进程…」列出被选中的进程及其监听端口，确认后请求整个进程正常退出。仅限本账号进程。
+
+基于 Stephen Millard 的 [Port Checker 1.1.0](https://www.thoughtasylum.com/software/port-checker/) 修改。2026-12-30 Alfred Workflows 定制版，采用 Alfred UI 重写列表、搜索、查看和退出交互，以二次确认和身份复核替换直接结束命令，新增局域网地址复制和离线二维码，不包含原自动更新器。
+
+# Overview
+Port Checker is an Alfred workflow that let's you identify your in use ports and to carry out operations on them. It allows you to list ports, view a port over HTTP, inspect the details of a port, and kill the process running against a port.
+
+![](icon.png)
+
+
+# Legal Stuff
+This workflow is shared publicly to help others. You may use, and copy the workflow for your own use. For any non-personal sharing or distribution, you are required to provide a reference back to the original source. This is simply to enable the recipient to keep up to date with any updates that we may make to the original workflow.
+
+Any modifications or derivative works based on any proportion of any part of this workflow, must carry a notice stating that you have modified the original and should note the date and nature of any such change. Please explicitly acknowledge the original source of the workflow.
+
+The workflow and assets thereof are expressly provided "AS IS." WE MAKE NO WARRANTY OF ANY KIND, EXPRESS, IMPLIED, IN FACT OR ARISING BY OPERATION OF LAW, INCLUDING, WITHOUT LIMITATION, THE IMPLIED WARRANTY OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT AND DATA ACCURACY. WE NEITHER REPRESENTS NOR WARRANT THAT THE OPERATION OF THE CODE WILL BE UNINTERRUPTED OR ERROR-FREE, OR THAT ANY DEFECTS WILL BE CORRECTED. WE DO NOT WARRANT OR MAKE ANY REPRESENTATIONS REGARDING THE USE OF THE SOFTWARE OR THE RESULTS THEREOF, INCLUDING BUT NOT LIMITED TO THE CORRECTNESS, ACCURACY, RELIABILITY, OR USEFULNESS OF THE CODE.
+
+You are solely responsible for determining the appropriateness of using the workflow and you assume all risks associated with its use, including but not limited to the risks and costs of errors, compliance with applicable laws, damage to or loss of data, programs or equipment, and the unavailability or interruption of operation. This workflow is not intended to be used in any situation where a failure could cause risk of injury or damage to property.
+
+Basically, we created this workflow to use ourselves, we're sharing it publicly so others may benefit. Please don't pass the effort put into this off as your own, and while we guarantee nothing regarding use, we really hope that you find it useful.</string>
+	<key>userconfigurationconfig</key>
+	<array/>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>type</key>
+			<string>alfred.workflow.input.keyword</string>
+			<key>uid</key>
+			<string>C5EDE0B6-4EC4-527F-A69E-D16E82828D36</string>
+			<key>config</key>
+			<dict>
+				<key>keyword</key>
+				<string>port</string>
+				<key>withspace</key>
+				<true/>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>text</key>
+				<string>Port Checker · 本机监听端口</string>
+				<key>subtext</key>
+				<string>输入端口、项目名、进程名或 PID 筛选</string>
+			</dict>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>alfred.workflow.userinterface.alfredui</string>
+			<key>uid</key>
+			<string>D21DFDA6-440B-5427-8076-A72705FA261C</string>
+			<key>config</key>
+			<dict>
+				<key>launchmode</key>
+				<integer>0</integer>
+				<key>path</key>
+				<string>Ports.alfredui</string>
+				<key>stackview</key>
+				<false/>
+			</dict>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>alfred.workflow.utility.hidealfred</string>
+			<key>uid</key>
+			<string>EB898A95-8AD6-5005-816B-3B96A6802962</string>
+			<key>config</key>
+			<dict>
+				<key>unstackview</key>
+				<false/>
+			</dict>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>alfred.workflow.utility.conditional</string>
+			<key>uid</key>
+			<string>205D6356-0D40-5994-9382-C25408C82DB1</string>
+			<key>config</key>
+			<dict>
+				<key>conditions</key>
+				<array>
+					<dict>
+						<key>inputstring</key>
+						<string>{var:portAction}</string>
+						<key>matchcasesensitive</key>
+						<true/>
+						<key>matchmode</key>
+						<integer>0</integer>
+						<key>matchstring</key>
+						<string>web</string>
+						<key>outputlabel</key>
+						<string>打开</string>
+						<key>uid</key>
+						<string>9D89E7D4-6B91-5223-9267-88B5FF09A324</string>
+					</dict>
+				</array>
+				<key>elselabel</key>
+				<string>复制</string>
+				<key>hideelse</key>
+				<false/>
+			</dict>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>alfred.workflow.action.openurl</string>
+			<key>uid</key>
+			<string>40D160A9-CDDD-5CCD-8BCE-6D0E84DF67CD</string>
+			<key>config</key>
+			<dict>
+				<key>browser</key>
+				<string></string>
+				<key>url</key>
+				<string></string>
+				<key>skipqueryencode</key>
+				<true/>
+				<key>skipvarencode</key>
+				<true/>
+				<key>spaces</key>
+				<string></string>
+			</dict>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>alfred.workflow.output.clipboard</string>
+			<key>uid</key>
+			<string>4BAD272C-5BD6-544F-85B4-E134152130F0</string>
+			<key>config</key>
+			<dict>
+				<key>autopaste</key>
+				<false/>
+				<key>clipboardtext</key>
+				<string>{query}</string>
+				<key>ignoredynamicplaceholders</key>
+				<false/>
+				<key>transient</key>
+				<false/>
+			</dict>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+	</array>
+	<key>connections</key>
+	<dict>
+		<key>C5EDE0B6-4EC4-527F-A69E-D16E82828D36</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>D21DFDA6-440B-5427-8076-A72705FA261C</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<true/>
+			</dict>
+		</array>
+		<key>D21DFDA6-440B-5427-8076-A72705FA261C</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>EB898A95-8AD6-5005-816B-3B96A6802962</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<true/>
+			</dict>
+		</array>
+		<key>EB898A95-8AD6-5005-816B-3B96A6802962</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>205D6356-0D40-5994-9382-C25408C82DB1</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>205D6356-0D40-5994-9382-C25408C82DB1</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>40D160A9-CDDD-5CCD-8BCE-6D0E84DF67CD</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+				<key>sourceoutputuid</key>
+				<string>9D89E7D4-6B91-5223-9267-88B5FF09A324</string>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>4BAD272C-5BD6-544F-85B4-E134152130F0</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>uidata</key>
+	<dict>
+		<key>C5EDE0B6-4EC4-527F-A69E-D16E82828D36</key>
+		<dict>
+			<key>xpos</key>
+			<real>75.0</real>
+			<key>ypos</key>
+			<real>90.0</real>
+		</dict>
+		<key>D21DFDA6-440B-5427-8076-A72705FA261C</key>
+		<dict>
+			<key>xpos</key>
+			<real>290.0</real>
+			<key>ypos</key>
+			<real>90.0</real>
+		</dict>
+		<key>EB898A95-8AD6-5005-816B-3B96A6802962</key>
+		<dict>
+			<key>xpos</key>
+			<real>505.0</real>
+			<key>ypos</key>
+			<real>90.0</real>
+		</dict>
+		<key>205D6356-0D40-5994-9382-C25408C82DB1</key>
+		<dict>
+			<key>xpos</key>
+			<real>720.0</real>
+			<key>ypos</key>
+			<real>90.0</real>
+		</dict>
+		<key>40D160A9-CDDD-5CCD-8BCE-6D0E84DF67CD</key>
+		<dict>
+			<key>xpos</key>
+			<real>935.0</real>
+			<key>ypos</key>
+			<real>90.0</real>
+		</dict>
+		<key>4BAD272C-5BD6-544F-85B4-E134152130F0</key>
+		<dict>
+			<key>xpos</key>
+			<real>935.0</real>
+			<key>ypos</key>
+			<real>225.0</real>
+		</dict>
+	</dict>
+</dict>
+</plist>

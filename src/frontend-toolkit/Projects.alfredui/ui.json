@@ -1,0 +1,435 @@
+{
+  "bundleid": "org.alfredworkflows.frontend.toolkit.projects",
+  "variables": {
+    "entries": []
+  },
+  "variablesconfig": {
+    "project_roots": {
+      "src": "variable",
+      "scriptenv": true
+    },
+    "query": {
+      "src": "args[0]",
+      "default": ""
+    }
+  },
+  "window": {
+    "size": {
+      "width": 814,
+      "height": 540
+    },
+    "padding": 16,
+    "movablebybackground": true,
+    "root": {
+      "type": "view",
+      "layout": "border",
+      "spacing": 10,
+      "components": [
+        {
+          "type": "view",
+          "layout": "border",
+          "spacing": 10,
+          "components": [
+            {
+              "type": "view",
+              "layout": "border",
+              "spacing": 10,
+              "components": [
+                {
+                  "type": "label",
+                  "text": "项目快速启动",
+                  "font": {
+                    "size": 20
+                  },
+                  "constraints": {
+                    "region": "centre",
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  }
+                },
+                {
+                  "type": "view",
+                  "layout": "inline",
+                  "direction": "horizontal",
+                  "spacing": 10,
+                  "components": [
+                    {
+                      "type": "label",
+                      "text": "读取中…",
+                      "font": {
+                        "size": 13
+                      },
+                      "constraints": {
+                        "position": "centre",
+                        "stretch": "horizontal"
+                      },
+                      "id": "count",
+                      "colour": "secondaryLabelColor"
+                    },
+                    {
+                      "type": "button",
+                      "id": "refresh",
+                      "text": "刷新  ⌘R",
+                      "events": [
+                        {
+                          "triggers": "actioned",
+                          "action": {
+                            "type": "script",
+                            "src": "run",
+                            "args": [
+                              "refresh",
+                              "{value:results.selected.payload}"
+                            ]
+                          }
+                        }
+                      ],
+                      "shortcut": "⌘R"
+                    }
+                  ],
+                  "constraints": {
+                    "region": "right"
+                  }
+                }
+              ],
+              "constraints": {
+                "region": "top"
+              }
+            },
+            {
+              "type": "view",
+              "layout": "border",
+              "spacing": 10,
+              "components": [
+                {
+                  "type": "textfield",
+                  "id": "search",
+                  "placeholder": "⌘F  筛选项目、目录或端口",
+                  "text": "{var:query}",
+                  "font": {
+                    "size": 16
+                  },
+                  "bordered": false,
+                  "background": null,
+                  "focusring": false,
+                  "textinsets": {
+                    "horizontal": 8,
+                    "vertical": 6
+                  },
+                  "events": [
+                    {
+                      "triggers": "changed",
+                      "action": {
+                        "type": "function",
+                        "src": "results",
+                        "args": "filterdata"
+                      }
+                    },
+                    {
+                      "triggers": "actioned",
+                      "action": {
+                        "type": "script",
+                        "src": "run",
+                        "args": [
+                          "web",
+                          "{value:results.selected.payload}"
+                        ]
+                      }
+                    }
+                  ],
+                  "constraints": {
+                    "region": "centre",
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  }
+                }
+              ],
+              "background": {
+                "light": "#64748B13",
+                "dark": "#FFFFFF0D"
+              },
+              "cornerradius": 8,
+              "padding": 4,
+              "constraints": {
+                "region": "centre"
+              }
+            }
+          ],
+          "constraints": {
+            "region": "top"
+          }
+        },
+        {
+          "type": "dataview",
+          "id": "results",
+          "focus": true,
+          "padding": 2,
+          "spacing": 3,
+          "placeholder": "没有匹配的项目",
+          "cell": {
+            "height": 60,
+            "init": {
+              "entry.background": null,
+              "project.colour": "labelColor",
+              "folder.colour": "secondaryLabelColor",
+              "ports.colour": {
+                "light": "#146763",
+                "dark": "#82DBCD"
+              },
+              "state.colour": "secondaryLabelColor"
+            },
+            "selected": {
+              "entry.background": "alfredSelectedResultBackgroundColor",
+              "project.colour": "alfredSelectedResultTextColor",
+              "folder.colour": "alfredSelectedResultTextColor",
+              "ports.colour": "alfredSelectedResultTextColor",
+              "state.colour": "alfredSelectedResultTextColor"
+            },
+            "root": {
+              "type": "view",
+              "layout": "border",
+              "spacing": 10,
+              "components": [
+                {
+                  "type": "view",
+                  "layout": "border",
+                  "spacing": 3,
+                  "components": [
+                    {
+                      "type": "label",
+                      "text": "",
+                      "font": {
+                        "size": 16
+                      },
+                      "id": "project",
+                      "linebreak": "truncatemiddle",
+                      "constraints": {
+                        "region": "top"
+                      }
+                    },
+                    {
+                      "type": "label",
+                      "text": "",
+                      "font": {
+                        "size": 12
+                      },
+                      "id": "folder",
+                      "linebreak": "truncatemiddle",
+                      "constraints": {
+                        "region": "centre"
+                      }
+                    }
+                  ],
+                  "constraints": {
+                    "region": "centre"
+                  }
+                },
+                {
+                  "type": "view",
+                  "layout": "border",
+                  "spacing": 10,
+                  "components": [
+                    {
+                      "type": "label",
+                      "text": "",
+                      "font": {
+                        "size": 14
+                      },
+                      "id": "state",
+                      "constraints": {
+                        "region": "left",
+                        "position": "centre",
+                        "stretch": "horizontal",
+                        "size": {
+                          "width": 90
+                        }
+                      }
+                    },
+                    {
+                      "type": "label",
+                      "text": "",
+                      "font": {
+                        "size": 14,
+                        "monospaced": "digits"
+                      },
+                      "id": "ports",
+                      "textalign": "right",
+                      "constraints": {
+                        "region": "centre",
+                        "position": "centre",
+                        "stretch": "horizontal"
+                      }
+                    }
+                  ],
+                  "constraints": {
+                    "region": "right",
+                    "size": {
+                      "width": 253
+                    }
+                  }
+                }
+              ],
+              "id": "entry",
+              "padding": 9,
+              "cornerradius": 8
+            }
+          },
+          "data": {
+            "type": "basic",
+            "src": []
+          },
+          "constraints": {
+            "region": "centre"
+          }
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "spacing": 10,
+          "components": [
+            {
+              "type": "label",
+              "text": "正在查找项目…",
+              "font": {
+                "size": 13
+              },
+              "id": "status",
+              "colour": "secondaryLabelColor",
+              "constraints": {
+                "region": "centre",
+                "position": "centre",
+                "stretch": "horizontal"
+              }
+            },
+            {
+              "type": "view",
+              "layout": "inline",
+              "direction": "horizontal",
+              "spacing": 10,
+              "components": [
+                {
+                  "type": "button",
+                  "id": "preview",
+                  "text": "浏览器  ⌥↩",
+                  "events": [
+                    {
+                      "triggers": "actioned",
+                      "action": {
+                        "type": "script",
+                        "src": "run",
+                        "args": [
+                          "preview",
+                          "{value:results.selected.payload}"
+                        ]
+                      }
+                    }
+                  ],
+                  "shortcut": "⌥↩"
+                },
+                {
+                  "type": "button",
+                  "id": "term",
+                  "text": "Ghostty  ⌘↩",
+                  "events": [
+                    {
+                      "triggers": "actioned",
+                      "action": {
+                        "type": "script",
+                        "src": "run",
+                        "args": [
+                          "term",
+                          "{value:results.selected.payload}"
+                        ]
+                      }
+                    }
+                  ],
+                  "shortcut": "⌘↩"
+                },
+                {
+                  "type": "button",
+                  "id": "web",
+                  "text": "WebStorm  ↩",
+                  "events": [
+                    {
+                      "triggers": "actioned",
+                      "action": {
+                        "type": "script",
+                        "src": "run",
+                        "args": [
+                          "web",
+                          "{value:results.selected.payload}"
+                        ]
+                      }
+                    }
+                  ],
+                  "shortcut": "↩"
+                }
+              ],
+              "constraints": {
+                "region": "right"
+              }
+            }
+          ],
+          "constraints": {
+            "region": "bottom"
+          }
+        }
+      ],
+      "events": [
+        {
+          "triggers": "launched",
+          "action": {
+            "type": "script",
+            "src": "run",
+            "args": [
+              "refresh"
+            ]
+          }
+        }
+      ],
+      "shortcuts": [
+        {
+          "shortcut": "↑",
+          "action": {
+            "type": "function",
+            "src": "results",
+            "args": "selectprevious"
+          }
+        },
+        {
+          "shortcut": "↓",
+          "action": {
+            "type": "function",
+            "src": "results",
+            "args": "selectnext"
+          }
+        },
+        {
+          "shortcut": "⌘F",
+          "action": {
+            "type": "json",
+            "src": {
+              "update": {
+                "ids": {
+                  "search": {
+                    "focus": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "shortcut": "⌘B",
+          "action": {
+            "type": "script",
+            "src": "run",
+            "args": [
+              "preview",
+              "{value:results.selected.payload}"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
