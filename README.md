@@ -8,7 +8,9 @@
 
 ## Alfred 6 工作流
 
-需要 **Alfred 6、Powerpack** 和 **Python 3.9+**。使用 macOS 自带的工具与 `/usr/bin/python3`，无需安装第三方 Python 包。下载后双击 `.alfredworkflow` 文件，在 Alfred 中确认导入。
+1. 准备好 **Alfred 6、Powerpack** 和 **Python 3.9+**（`/usr/bin/python3`）。
+2. 点击下表中的工作流名称，双击下载的 `.alfredworkflow` 文件，在 Alfred 中确认导入。
+3. 唤起 Alfred，输入示例命令并按 `↩`。翻译和 AI 命名需要先完成 [AI 设置](#翻译与变量命名)。
 
 | 下载 | 版本 | 试一试 | 源码 |
 | --- | --- | --- | --- |
@@ -18,13 +20,9 @@
 | [Port Checker UI](https://github.com/betaqi/Alfred-Workflows/raw/refs/heads/main/workflows/Port%20Checker%20UI.alfredworkflow) | 1.1.0.2 | `port 5173` 查看占用端口的进程 | [port-checker](src/port-checker/) |
 | [Simple Diff UI](https://github.com/betaqi/Alfred-Workflows/raw/refs/heads/main/workflows/Simple%20Diff%20UI.alfredworkflow) | 2024.3.1 | `diff` 对比最近两条剪贴板文本 | [simple-diff](src/simple-diff/) |
 
-两个 UI 定制版使用独立标识。如果已装原版 Port Checker 或 Simple Diff，建议停用重复入口，避免关键词冲突。
-
-**升级提示**　翻译关键词从 `tr` 改为 `t`、`tt` 和 `td`，命名仍用 `var`。新版 AI 工作流从本机登录钥匙串读取 API Key。旧版用户请先按 [AI 设置](#翻译与变量命名) 添加密钥。使用 Alfred 5 时，请从[旧版目录](https://github.com/betaqi/Alfred-Workflows/tree/6ead296b91fcf720a9ffe588e3891ce2e42bf440)下载原版安装包。
-
 ## 快捷键速查
 
-在 Alfred 输入关键词，选中工作流后按 `↩` 进入面板。下表中的按键只在对应面板内生效。⌘ 是 Command，⌥ 是 Option，⇧ 是 Shift，↩ 是回车。
+以下快捷键在对应面板内使用。`⌘` Command · `⌥` Option · `⇧` Shift · `↩` 回车
 
 | 面板 | 快捷键与操作 |
 | --- | --- |
@@ -40,13 +38,30 @@
 
 ## 前端开发工具箱
 
-**项目启动**　输入 `p` 查看项目，或用 `p dashboard`、`p 5173` 直接筛选。最近通过面板打开或预览的项目排在前面。默认在 `~/Desktop` 和 `~/Projects` 下最多扫描三层。在 **Configure Workflow → 项目根目录** 中每行填写一个绝对路径或以 `~/` 开头的路径，即可替换默认范围。需要使用的 WebStorm 或 Ghostty 应装在 `/Applications` 下。
+### 项目启动
 
-「运行中」表示当前用户有进程在项目目录或其子目录下监听 TCP 端口。浏览器预览使用 HTTP，项目有多个端口时可选择其中一个。此功能无需安装 Port Checker UI。
+输入 `p` 查看项目，最近通过面板打开或预览的项目排在前面。用 `p dashboard` 按名称筛选，或用 `p 5173` 查找监听该端口的项目。
 
-**本地转换**　输入 `dev {"ok":true}` 格式化 JSON，`dev #1677ff` 得到 `rgb(22, 119, 255)`。面板也能自动识别 RGB / RGBA、10 位秒或 13 位毫秒时间戳、日期时间和 URL 百分号编码。手动选择可进行 Base64 文本编解码或 URL 编码。时间戳模式下留空可取当前时间。
+- **扫描目录**　默认在 `~/Desktop` 和 `~/Projects` 下最多扫描三层。要自定义范围，打开 **Configure Workflow → 项目根目录**，每行填一个绝对路径或以 `~/` 开头的路径。
+- **打开项目**　选中项目，按 `↩` 用 WebStorm 打开，按 `⌘↩` 用 Ghostty 打开。对应应用需安装在 `/Applications` 下。
+- **预览网页**　「运行中」表示当前用户有进程在项目目录或其子目录下监听 TCP 端口。按 `⌘B` 预览 HTTP 服务。有多个端口时，选择要打开的端口。
 
-**快捷搜索**　`gh vueuse` 搜 GitHub 仓库，`npm axios` 搜 npm 包，`mdn fetch` 打开 MDN 中文搜索，`vue watch` 通过 Google 搜索 Vue 中文文档。
+### 本地转换
+
+输入 `dev` 后粘贴内容，或直接输入下表示例。确认结果后按 `↩` 复制并关闭面板。
+
+| 输入 | 结果 |
+| --- | --- |
+| `dev {"ok":true}` | 格式化 JSON |
+| `dev #1677ff` | `rgb(22, 119, 255)` |
+| `dev 1735689600000` | 将毫秒时间戳转换为本地时间 |
+| `dev %E4%B8%AD` | URL 解码得到「中」 |
+
+面板也能识别 RGB / RGBA、10 位秒级时间戳和日期时间。可在右上角选择 Base64 文本编解码、URL 编码等操作。选择时间戳模式并留空输入，可获取当前时间。
+
+### 快捷搜索
+
+`gh vueuse` 搜 GitHub 仓库，`npm axios` 搜 npm 包，`mdn fetch` 搜 MDN 中文文档，`vue watch` 搜 Vue 中文文档。
 
 ## Port Checker UI
 
@@ -56,7 +71,7 @@
 
 ## Simple Diff UI
 
-先复制旧内容，再复制新内容，输入 `diff`。两段都是 JSON 对象或数组时，面板按字段路径标出新增、删除和修改。对象键的顺序不影响结果，数组按位置对比。普通文本按行对比。此功能需要启用 Alfred 剪贴板历史，两条文本会写入本机工作流缓存。
+启用 Alfred 剪贴板历史后，依次复制两段文本，输入 `diff` 并按 `↩`。两段都是 JSON 对象或数组时，面板按字段路径标出新增、删除和修改。对象键的顺序不影响结果，数组按位置对比。普通文本按行对比。两段文本会写入本机工作流缓存。
 
 对比文件时，在访达选中两个文件或两个文件夹，打开通用操作并选择 **Path Diff**。
 
@@ -72,7 +87,7 @@
 | AI Translation | `com.user.aitranslate` | `modelKey` |
 | AI generated var | `com.sunzsh.varname` | `modelKey` |
 
-**从旧版升级**　工作流不会自动迁移或清理旧设置中的密钥。请先确认钥匙串项目已保存，再升级并检查旧配置。若密钥缺失或访问被拒绝，面板会显示提示并停止请求。
+若面板提示无法读取密钥，请核对「登录」钥匙串中的项目名称、账户和访问权限。
 
 - `t` 用于技术语境，`tt` 用于日常对话，`td` 用于正式文档。自动识别翻译方向和内容类型，最多展示两条不同译文。
 - `var 用户列表` 生成一个英文名，最多显示 `userList`、`UserList`、`user_list` 三种写法。
@@ -81,34 +96,21 @@
 
 ## 选中文本
 
-在 **Features → Universal Actions** 中查看或设置 Selection Hotkey。选中文字后按该快捷键，选择已安装的操作「AI 翻译」「变量命名」「智能转换」或「JSON 格式化」。翻译工作流也提供可自行绑定的独立热键。安装包不预设全局快捷键。
+在 **Features → Universal Actions** 中查看或设置 Selection Hotkey。选中文字后按该快捷键，选择已安装的操作「AI 翻译」「变量命名」「智能转换」或「JSON 格式化」。翻译工作流也提供可自行绑定的独立热键。上方五个 Alfred 6 工作流不预设全局快捷键。
 
 ## 其他工作流
 
 | 下载 | 用途 |
 | --- | --- |
-| [IP Address](workflows/IP%20Address.alfredworkflow) | `ip` 查看本机及公网 IP |
-| [Open With Editors](workflows/Open%20With%20Editors.alfredworkflow) | 用 `code`、`idea`、`web`、`py` 或 `cursor` 打开文件或文件夹 |
-| [TimeStamp Convert](workflows/TimeStamp%20Convert.alfredworkflow) | `ts` 时间戳与日期互转 |
-| [cd to Ghostty](workflows/cd%20to%20Ghostty.alfredworkflow) | `cd` 在指定目录打开 Ghostty |
-| [frontghostty](workflows/frontghostty.alfredworkflow) | 唤起或切换到 Ghostty |
+| [IP Address](https://github.com/betaqi/Alfred-Workflows/raw/refs/heads/main/workflows/IP%20Address.alfredworkflow) | `ip` 查看本机及公网 IP |
+| [Open With Editors](https://github.com/betaqi/Alfred-Workflows/raw/refs/heads/main/workflows/Open%20With%20Editors.alfredworkflow) | 用 `code`、`idea`、`web`、`py` 或 `cursor` 打开文件或文件夹 |
+| [TimeStamp Convert](https://github.com/betaqi/Alfred-Workflows/raw/refs/heads/main/workflows/TimeStamp%20Convert.alfredworkflow) | `ts` 时间戳与日期互转 |
+| [cd to Ghostty](https://github.com/betaqi/Alfred-Workflows/raw/refs/heads/main/workflows/cd%20to%20Ghostty.alfredworkflow) | `cd` 在指定目录打开 Ghostty |
+| [frontghostty](https://github.com/betaqi/Alfred-Workflows/raw/refs/heads/main/workflows/frontghostty.alfredworkflow) | 按 <kbd>⌘</kbd> + <kbd>&#96;</kbd> 唤起或切换到 Ghostty |
 
-另可从上游获取 [Text Transformer](https://github.com/alfredapp/text-transformer-workflow) 和 [Mobile Web Tester](https://github.com/alfredapp/mobile-web-tester-workflow)。
+## 许可与致谢
 
-## 从源码构建
+本仓库原创内容采用 MIT 许可。第三方工作流和资源遵循各自的许可。
 
-在仓库根目录运行以下命令。测试使用离线样例，无需 API Key。
-
-```sh
-python3 -m unittest discover -s tests
-python3 build.py
-```
-
-[打包脚本](build.py) 只重建上面五个 Alfred 6 安装包，输出到 [workflows/](workflows/)。两个 AI 工作流共用 [ai_common.py](src/ai_common.py)，构建时写入各自的 `Results.alfredui/run`。项目面板和 Port Checker UI 共用端口检测和地址处理代码。请从源码构建，避免将本机设置打进安装包。
-
-## 许可
-
-本仓库原创内容沿用 MIT 许可。第三方工作流和资源遵循各自的许可。
-
-- Port Checker UI 基于 Stephen Millard 的 [Port Checker 1.1.0](https://www.thoughtasylum.com/software/port-checker/) 修改。2026-12-30 改用 Alfred UI，增加退出确认、地址复制和离线二维码，移除原自动更新器。原声明保留在 [工作流说明](src/port-checker/info.plist) 中。
-- Simple Diff UI 是基于 Vítor Galvão 的 [Simple Diff 2024.3](https://github.com/alfredapp/simple-diff-workflow) 制作的非官方版本，增加了 JSON 对比面板。源码和安装包保留 [BSD-3-Clause 许可证](src/simple-diff/LICENSE)。
+- Port Checker UI 基于 Stephen Millard 的 [Port Checker](https://www.thoughtasylum.com/software/port-checker/) 定制，详见[授权与修改说明](src/port-checker/info.plist)。
+- Simple Diff UI 基于 Vítor Galvão 的 [Simple Diff](https://github.com/alfredapp/simple-diff-workflow) 定制，遵循 [BSD-3-Clause 许可](src/simple-diff/LICENSE)。
