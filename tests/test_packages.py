@@ -54,7 +54,10 @@ class PackageTests(unittest.TestCase):
                     self.assertIn('Legal Stuff', info['readme'])
                     self.assertIn('Ports.alfredui/qr.js', archive.namelist())
                 else:
-                    for key in ('modelEndpoint', 'modelName', 'modelKey'):
+                    self.assertNotIn('modelKey', defaults)
+                    self.assertNotIn('modelKey', ui['variablesconfig'])
+                    self.assertIn(info['bundleid'], info['readme'])
+                    for key in ('modelEndpoint', 'modelName'):
                         self.assertEqual(defaults[key], '')
                         self.assertEqual(ui['variablesconfig'][key], {'src': 'variable', 'scriptenv': True})
 

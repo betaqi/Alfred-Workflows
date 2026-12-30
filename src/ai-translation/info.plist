@@ -424,7 +424,9 @@
 
 在 Alfred 通用操作中选择「AI 翻译」只预填选中文字，按 ⌘↩ 后提交。
 
-需要 Alfred 6、Powerpack 和 /usr/bin/python3。调用模型前请在工作流设置中填写接口地址、模型名称和 API Key。</string>
+需要 Alfred 6、Powerpack 和 /usr/bin/python3。调用模型前请在工作流设置中填写接口地址和模型名称。
+
+在每台 Mac 的「钥匙串访问」中选择「登录」钥匙串，新增或更新密码项目。项目名称填 `com.user.aitranslate`，账户填 `modelKey`，密码填 API Key。旧版密钥不会自动迁移。</string>
 	<key>uidata</key>
 	<dict>
 		<key>581345E5-BE38-55C4-81D1-ED62264F36B1</key>
@@ -560,27 +562,6 @@
 			<key>config</key>
 			<dict>
 				<key>default</key>
-				<string></string>
-				<key>placeholder</key>
-				<string></string>
-				<key>required</key>
-				<true/>
-				<key>trim</key>
-				<true/>
-			</dict>
-			<key>description</key>
-			<string>请在本机工作流设置中填写。</string>
-			<key>label</key>
-			<string>API Key</string>
-			<key>type</key>
-			<string>textfield</string>
-			<key>variable</key>
-			<string>modelKey</string>
-		</dict>
-		<dict>
-			<key>config</key>
-			<dict>
-				<key>default</key>
 				<string>你是一名专业译员。中英互译应准确自然，技术术语采用通用译法。</string>
 				<key>required</key>
 				<false/>
@@ -602,7 +583,7 @@
 	<key>variablesdontexport</key>
 	<array/>
 	<key>version</key>
-	<string>3.1.2</string>
+	<string>3.2.0</string>
 	<key>webaddress</key>
 	<string></string>
 </dict>

@@ -1,8 +1,9 @@
 #!/usr/bin/python3 -I
-"""Alfred UI action. Only the workflow environment supplies the model credentials."""
+"""Alfred UI action. Read the model key from the local login keychain."""
 import json
 import os
 import re
+import subprocess
 import sys
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
@@ -66,10 +67,21 @@ def request_body(text, mode, direction, kind='auto'):
     return body
 
 
-def fetch(body):
+def local_key(mode):
+    service = 'com.sunzsh.varname' if mode == 'var' else 'com.user.aitranslate'
+    try:
+        result = subprocess.run(['/usr/bin/security', 'find-generic-password', '-s', service,
+                                 '-a', 'modelKey', '-w', os.path.expanduser('~/Library/Keychains/login.keychain-db')],
+                                capture_output=True, timeout=10)
+    except (OSError, subprocess.TimeoutExpired):
+        return ''
+    return result.stdout.decode().strip() if result.returncode == 0 else ''
+
+
+def fetch(body, key):
     req = Request(os.environ['modelEndpoint'], data=json.dumps(body).encode(),
                   headers={'Content-Type': 'application/json'})
-    req.add_unredirected_header('Authorization', 'Bearer ' + os.environ['modelKey'])
+    req.add_unredirected_header('Authorization', 'Bearer ' + key)
     with urlopen(req, timeout=30) as response:
         return response.read().decode('utf-8')
 
@@ -141,12 +153,14 @@ def respond(text, mode, direction, kind='auto', launch='submit'):
             if mode == 'var' and re.fullmatch(r'[_$]*[A-Za-z][A-Za-z0-9]*(?:[ _$.-]+[A-Za-z0-9]+)*[_$]*', text):
                 rows = name_rows([(text, '')])
                 label = '本地转换'
-            elif not all(os.environ.get(k, '').strip() for k in ('modelEndpoint', 'modelName', 'modelKey')):
-                message = '请在工作流配置中填写模型地址、名称和密钥'
+            elif not all(os.environ.get(k, '').strip() for k in ('modelEndpoint', 'modelName')):
+                message = '请在工作流配置中填写模型地址和名称'
+            elif not (key := local_key(mode)):
+                message = '无法读取本机钥匙串中的模型密钥，请查看工作流说明'
             else:
                 if mode != 'var' and kind == 'auto':
                     kind = classify(text)
-                rows = parse_response(fetch(request_body(text, mode, direction, kind)), mode)
+                rows = parse_response(fetch(request_body(text, mode, direction, kind), key), mode)
                 label = 'AI 命名' if mode == 'var' else KINDS[kind]
             if rows:
                 message = f'{label} · {len(rows)} 个候选    ↑ ↓ 选择    ↩ 复制    ⌘E 编辑'

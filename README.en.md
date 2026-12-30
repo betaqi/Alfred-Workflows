@@ -12,15 +12,15 @@ These workflows require **Alfred 6 with Powerpack** and **Python 3.9+** at `/usr
 
 | Download | Version | Try it | Source |
 | --- | --- | --- | --- |
-| [AI Translation](https://github.com/betaqi/Alfred-Workflows/raw/refs/heads/main/workflows/AI%20Translation.alfredworkflow) | 3.1.2 | `t 接口超时` for a technical translation | [ai-translation](src/ai-translation/) |
-| [AI generated var](https://github.com/betaqi/Alfred-Workflows/raw/refs/heads/main/workflows/AI%20generated%20var.alfredworkflow) | 2.1.2 | `var user_list` for local case conversion | [ai-variable](src/ai-variable/) |
+| [AI Translation](https://github.com/betaqi/Alfred-Workflows/raw/refs/heads/main/workflows/AI%20Translation.alfredworkflow) | 3.2.0 | `t 接口超时` for a technical translation | [ai-translation](src/ai-translation/) |
+| [AI generated var](https://github.com/betaqi/Alfred-Workflows/raw/refs/heads/main/workflows/AI%20generated%20var.alfredworkflow) | 2.2.0 | `var user_list` for local case conversion | [ai-variable](src/ai-variable/) |
 | [Frontend Dev Toolkit](https://github.com/betaqi/Alfred-Workflows/raw/refs/heads/main/workflows/Frontend%20Dev%20Toolkit.alfredworkflow) | 1.1.0 | `p dashboard` to find projects or `dev #1677ff` to convert a color | [frontend-toolkit](src/frontend-toolkit/) |
 | [Port Checker UI](https://github.com/betaqi/Alfred-Workflows/raw/refs/heads/main/workflows/Port%20Checker%20UI.alfredworkflow) | 1.1.0.2 | `port 5173` to find the process listening on that port | [port-checker](src/port-checker/) |
 | [Simple Diff UI](https://github.com/betaqi/Alfred-Workflows/raw/refs/heads/main/workflows/Simple%20Diff%20UI.alfredworkflow) | 2024.3.1 | `diff` to compare the last two clipboard entries | [simple-diff](src/simple-diff/) |
 
 Port Checker UI and Simple Diff UI install separately from the originals. Disable duplicate entries if both versions use the same keywords.
 
-**Upgrading** — The translation keyword `tr` has changed to `t`, `tt`, and `td`. Naming still uses `var`. Check your model settings after upgrading. For Alfred 5, download the original packages from the [previous collection](https://github.com/betaqi/Alfred-Workflows/tree/6ead296b91fcf720a9ffe588e3891ce2e42bf440).
+**Upgrading** — The translation keyword `tr` has changed to `t`, `tt`, and `td`. Naming still uses `var`. The AI workflows now read API keys from the local login keychain. Before upgrading, follow the [AI setup instructions](#translation-and-variable-naming). For Alfred 5, download the original packages from the [previous collection](https://github.com/betaqi/Alfred-Workflows/tree/6ead296b91fcf720a9ffe588e3891ce2e42bf440).
 
 ## Keyboard shortcuts
 
@@ -62,10 +62,20 @@ For a file comparison, select two files or two folders in Finder and choose **Pa
 
 ## Translation and variable naming
 
-In Alfred's Workflows pane, choose each AI workflow and open **Configure Workflow**. Enter the full Chat Completions endpoint, model name, and your own API key. The endpoint typically ends in `/chat/completions`. The system prompt is optional. For naming, use a service that accepts the `thinking` request field.
+Skip setup if you only use `var user_list` to convert English identifiers locally.
+
+1. In Alfred, open **Workflows → Configure Workflow** for each AI workflow. Enter the full Chat Completions endpoint and model name. The endpoint typically ends in `/chat/completions`. The system prompt is optional. For naming, choose a service that accepts the `thinking` request field.
+2. On each Mac, open [Keychain Access](https://support.apple.com/guide/keychain-access/kyca1083/mac) and select the **login** keychain. Add or update a password item using the name and account below. Enter your API key as the password. If you use the same key for both workflows, create both items.
+
+| Workflow | Keychain item name | Account |
+| --- | --- | --- |
+| AI Translation | `com.user.aitranslate` | `modelKey` |
+| AI generated var | `com.sunzsh.varname` | `modelKey` |
+
+**Upgrading from an older version** — The workflows do not migrate or erase keys from previous settings. Save the keychain items before upgrading and review the old settings afterward. If an item is missing or access is denied, the panel displays a message and skips the request.
 
 - Use `t` for technical content, `tt` for conversation, and `td` for formal documents. The panel detects the translation direction between Chinese and English and the content type. It shows up to two distinct translations.
-- `var 用户列表` suggests one name in up to three forms, such as `userList`, `UserList`, and `user_list`. Common English identifiers are converted locally without model credentials.
+- `var 用户列表` suggests one name in up to three forms, such as `userList`, `UserList`, and `user_list`.
 
 **Data handling** — Pressing Return on a keyword with an argument processes it immediately. Translation and model-assisted naming send your input and prompts to the provider you configure. Universal Actions prefill the AI panel and wait for `⌘↩` before submitting. Keep sensitive text out of requests and keep your local `prefs.plist` private.
 

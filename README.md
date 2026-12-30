@@ -12,15 +12,15 @@
 
 | 下载 | 版本 | 试一试 | 源码 |
 | --- | --- | --- | --- |
-| [AI Translation](https://github.com/betaqi/Alfred-Workflows/raw/refs/heads/main/workflows/AI%20Translation.alfredworkflow) | 3.1.2 | `t 接口超时` 查看技术翻译 | [ai-translation](src/ai-translation/) |
-| [AI generated var](https://github.com/betaqi/Alfred-Workflows/raw/refs/heads/main/workflows/AI%20generated%20var.alfredworkflow) | 2.1.2 | `var user_list` 在本地转换命名 | [ai-variable](src/ai-variable/) |
+| [AI Translation](https://github.com/betaqi/Alfred-Workflows/raw/refs/heads/main/workflows/AI%20Translation.alfredworkflow) | 3.2.0 | `t 接口超时` 查看技术翻译 | [ai-translation](src/ai-translation/) |
+| [AI generated var](https://github.com/betaqi/Alfred-Workflows/raw/refs/heads/main/workflows/AI%20generated%20var.alfredworkflow) | 2.2.0 | `var user_list` 在本地转换命名 | [ai-variable](src/ai-variable/) |
 | [Frontend Dev Toolkit](https://github.com/betaqi/Alfred-Workflows/raw/refs/heads/main/workflows/Frontend%20Dev%20Toolkit.alfredworkflow) | 1.1.0 | `p dashboard` 找项目，`dev #1677ff` 转颜色 | [frontend-toolkit](src/frontend-toolkit/) |
 | [Port Checker UI](https://github.com/betaqi/Alfred-Workflows/raw/refs/heads/main/workflows/Port%20Checker%20UI.alfredworkflow) | 1.1.0.2 | `port 5173` 查看占用端口的进程 | [port-checker](src/port-checker/) |
 | [Simple Diff UI](https://github.com/betaqi/Alfred-Workflows/raw/refs/heads/main/workflows/Simple%20Diff%20UI.alfredworkflow) | 2024.3.1 | `diff` 对比最近两条剪贴板文本 | [simple-diff](src/simple-diff/) |
 
 两个 UI 定制版使用独立标识。如果已装原版 Port Checker 或 Simple Diff，建议停用重复入口，避免关键词冲突。
 
-**升级提示**　翻译关键词从 `tr` 改为 `t`、`tt` 和 `td`，命名仍用 `var`。升级后请核对各自的模型设置。使用 Alfred 5 时，请从[旧版目录](https://github.com/betaqi/Alfred-Workflows/tree/6ead296b91fcf720a9ffe588e3891ce2e42bf440)下载原版安装包。
+**升级提示**　翻译关键词从 `tr` 改为 `t`、`tt` 和 `td`，命名仍用 `var`。新版 AI 工作流从本机登录钥匙串读取 API Key。旧版用户请先按 [AI 设置](#翻译与变量命名) 添加密钥。使用 Alfred 5 时，请从[旧版目录](https://github.com/betaqi/Alfred-Workflows/tree/6ead296b91fcf720a9ffe588e3891ce2e42bf440)下载原版安装包。
 
 ## 快捷键速查
 
@@ -62,10 +62,20 @@
 
 ## 翻译与变量命名
 
-在 Alfred 的 Workflows 中选中对应工作流，打开 **Configure Workflow**。分别填写完整的 Chat Completions 接口地址、模型名称和自己的 API Key。接口地址通常以 `/chat/completions` 结尾。系统提示词可选。命名请求包含 `thinking` 字段，请选用支持该字段的服务。
+仅用 `var user_list` 转换英文命名时，可跳过以下设置。
+
+1. 在 Alfred 的 **Workflows → Configure Workflow** 中分别填写完整的 Chat Completions 接口地址和模型名称。接口地址通常以 `/chat/completions` 结尾。系统提示词可选。命名请求包含 `thinking` 字段，请选用支持该字段的服务。
+2. 在每台 Mac 上打开[钥匙串访问](https://support.apple.com/zh-cn/guide/keychain-access/kyca1083/mac)，选择「登录」钥匙串。按下表新增或更新密码项目，密码填对应服务的 API Key。两个工作流共用同一密钥时，也要分别创建两项。
+
+| 工作流 | 钥匙串项目名称 | 账户 |
+| --- | --- | --- |
+| AI Translation | `com.user.aitranslate` | `modelKey` |
+| AI generated var | `com.sunzsh.varname` | `modelKey` |
+
+**从旧版升级**　工作流不会自动迁移或清理旧设置中的密钥。请先确认钥匙串项目已保存，再升级并检查旧配置。若密钥缺失或访问被拒绝，面板会显示提示并停止请求。
 
 - `t` 用于技术语境，`tt` 用于日常对话，`td` 用于正式文档。自动识别翻译方向和内容类型，最多展示两条不同译文。
-- `var 用户列表` 生成一个英文名，最多显示 `userList`、`UserList`、`user_list` 三种写法。输入常见英文标识符可在本地转换，无需配置模型。
+- `var 用户列表` 生成一个英文名，最多显示 `userList`、`UserList`、`user_list` 三种写法。
 
 **数据流向**　使用关键词带上内容并按回车会直接处理输入。翻译和需要模型的命名会把输入及提示词发送到你配置的服务。通过选中文本操作进入 AI 面板时，只预填内容，按 `⌘↩` 才提交。请勿提交敏感文本或分享本机的 `prefs.plist`。
 

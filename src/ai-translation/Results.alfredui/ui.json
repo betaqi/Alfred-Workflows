@@ -4,10 +4,6 @@
   },
   "bundleid": "com.user.aitranslate.panel",
   "variablesconfig": {
-    "modelKey": {
-      "src": "variable",
-      "scriptenv": true
-    },
     "modelName": {
       "src": "variable",
       "scriptenv": true

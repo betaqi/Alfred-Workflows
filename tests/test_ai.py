@@ -1,5 +1,7 @@
+from io import BytesIO
 import json
 import os
+import subprocess
 import unittest
 from unittest.mock import patch
 
@@ -33,6 +35,48 @@ class AITests(unittest.TestCase):
             state = ai.respond('接口超时', mode, 'auto')
             self.assertIn('模型', state['update']['ids']['status']['text'])
             self.assertFalse(state['update']['ids']['copy']['enabled'])
+
+    @patch.dict(os.environ, modelEndpoint='https://example.invalid/chat/completions', modelName='mock')
+    @patch.object(ai, 'urlopen')
+    @patch('subprocess.run')
+    def test_keychain_request(self, lookup, send):
+        dummy_key = 'test-only-value'
+        lookup.return_value = subprocess.CompletedProcess([], 0, stdout=(dummy_key + '\n').encode())
+        for mode in ('t', 'tt', 'td', 'var'):
+            with self.subTest(mode=mode):
+                send.return_value = BytesIO(response('user_list').encode())
+                state = ai.respond('用户列表', mode, 'auto')
+                service = 'com.sunzsh.varname' if mode == 'var' else 'com.user.aitranslate'
+                self.assertEqual(lookup.call_args.args[0], [
+                    '/usr/bin/security', 'find-generic-password', '-s', service, '-a', 'modelKey',
+                    '-w', os.path.expanduser('~/Library/Keychains/login.keychain-db')])
+                req = send.call_args.args[0]
+                self.assertEqual(req.get_header('Authorization'), 'Bearer ' + dummy_key)
+                self.assertNotIn(dummy_key.encode(), req.data)
+                self.assertNotIn(dummy_key, str(state))
+                self.assertTrue(state['variables']['entries'])
+
+    @patch.dict(os.environ, modelEndpoint='https://example.invalid/', modelName='mock', modelKey='old-setting')
+    @patch.object(ai, 'urlopen')
+    @patch('subprocess.run')
+    def test_keychain_unavailable(self, lookup, send):
+        lookup.side_effect = [subprocess.CompletedProcess([], 44, stdout=b''),
+                              subprocess.TimeoutExpired('security', 10), OSError()]
+        for mode in ('var', 't', 'tt'):
+            state = ai.respond('接口超时', mode, 'auto')
+            self.assertIn('钥匙串', state['update']['ids']['status']['text'])
+            self.assertFalse(state['update']['ids']['copy']['enabled'])
+        send.assert_not_called()
+
+    @patch.dict(os.environ, modelEndpoint='https://example.invalid/', modelName='mock')
+    @patch.object(ai, 'urlopen')
+    @patch('subprocess.run')
+    def test_no_keychain_access_for_local_actions(self, lookup, send):
+        ai.respond('用户列表', 't', 'auto', launch='selection')
+        ai.respond('user_list', 'var', 'auto')
+        ai.respond('', 'tt', 'auto')
+        lookup.assert_not_called()
+        send.assert_not_called()
 
     def test_automatic_category(self):
         for text, category in [('Promise.all', 'tech'), ('请重试', 'ui'),

@@ -39,7 +39,9 @@ def build(slug):
     if info.get('variables'):
         raise ValueError(f'{slug} contains saved workflow variables')
     for entry in info['userconfigurationconfig']:
-        if entry['variable'] in ('modelEndpoint', 'modelName', 'modelKey') and entry['config']['default']:
+        if entry['variable'] == 'modelKey':
+            raise ValueError(f'{slug} contains a legacy API key field')
+        if entry['variable'] in ('modelEndpoint', 'modelName') and entry['config']['default']:
             raise ValueError(f'{slug} contains a model setting')
     archive = io.BytesIO()
     with ZipFile(archive, 'w') as zip_file:
@@ -48,7 +50,9 @@ def build(slug):
                 raise ValueError(f'Unexpected source for {name}')
             data = path.read_bytes()
             if name.endswith('ui.json'):
-                json.loads(data)
+                ui = json.loads(data)
+                if 'modelKey' in ui.get('variablesconfig', {}):
+                    raise ValueError(f'{slug} exports a legacy API key variable')
             entry = ZipInfo(name)
             entry.create_system = 3
             executable = name.endswith(('/run', '/actions.py', '/compare.py')) or name == 'projects.py'
